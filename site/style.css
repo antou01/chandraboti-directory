@@ -3378,3 +3378,16 @@ html[data-theme="dark"] .page-btn { color: #e8eef5; }
   body.admin-page .admin-table { min-width: 0; font-size: 9pt; }
   body.admin-page .admin-table th, body.admin-page .admin-table td { padding: 4px 6px; color: #000000; }
 }
+
+/* ---- তৃতীয় দফা: গাঢ় হেডার, উড়ন্ত লোগো, সদর ভরাট ---- */
+html body .navbar { background: #102a43; border-bottom: none; backdrop-filter: none; }
+html body .navbar .nav-logo { height: 36px; filter: brightness(0) invert(1); transform-origin: 50% 50%; }
+html body .navbar .btn { background: transparent; color: #ffffff; border-color: rgba(255, 255, 255, 0.45); }
+body.logo-fly .hero-logo { visibility: hidden; }
+body.logo-fly .navbar .nav-logo { will-change: transform; }
+html body .hero-map { filter: none; animation: none; opacity: 0.85; scale: 1; }
+@media (max-width: 1023px) {
+  html body .hero-map { position: static; transform: none; display: block; width: min(64vw, 270px); margin: 0 auto; opacity: 1; }
+  .hero { display: flex; flex-direction: column; }
+  .hero-inner { order: -1; padding-bottom: 14px; }
+}

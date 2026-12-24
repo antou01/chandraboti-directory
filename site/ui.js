@@ -86,8 +86,32 @@
     scene.setAttribute("aria-hidden", "true");
     scene.innerHTML =
       '<div class="scene-marks">' +
-      ["chandrabati", "shahidi-masjid", "pagla-masjid"].map(function (n) { return '<img src="assets/landmarks/' + n + '.svg" alt="" />'; }).join("") +
+      ["chandrabati", "shahidi-masjid", "pagla-masjid-line"].map(function (n) { return '<img src="assets/landmarks/' + n + '.svg" alt="" />'; }).join("") +
       '</div><div class="scene-river"></div>';
     footer.insertBefore(scene, footer.firstChild);
+  }
+
+  // হিরোর বড় লোগো স্ক্রলের সাথে ছোট হয়ে হেডারে উঠে যায়
+  var big = document.querySelector(".hero-logo");
+  var small = document.querySelector(".navbar .nav-logo");
+  if (big && small) {
+    document.body.classList.add("logo-fly");
+    var fly = function () {
+      var b = big.getBoundingClientRect();
+      var slot = small.parentNode.getBoundingClientRect();
+      if (!b.width || !small.offsetWidth) return;
+      var sx = slot.left + slot.width / 2, sy = slot.top + slot.height / 2;
+      var bx = b.left + b.width / 2, by = b.top + b.height / 2;
+      var total = by + window.scrollY - sy;
+      var p = total > 0 ? Math.min(1, Math.max(0, window.scrollY / total)) : 1;
+      var scale = 1 + (b.width / small.offsetWidth - 1) * (1 - p);
+      small.style.transform = "translate(" + (bx - sx) * (1 - p) + "px," + Math.max(0, by - sy) + "px) scale(" + scale + ")";
+    };
+    window.addEventListener("scroll", fly, { passive: true });
+    window.addEventListener("resize", fly);
+    window.addEventListener("load", fly);
+    big.addEventListener("load", fly);
+    small.addEventListener("load", fly);
+    fly();
   }
 })();
