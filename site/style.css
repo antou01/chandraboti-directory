@@ -3398,3 +3398,6 @@ html body .hero-map { filter: none; animation: none; opacity: 0.85; scale: 1; }
 .footer-credit .credit-role { display: block; font-size: 1rem; opacity: .85; }
 .footer-credit a { display: block; text-decoration: none; }
 html body .site-footer .footer-credit .credit-name { display: block; font-size: 1.45rem; font-weight: 700; line-height: 1.4; }
+
+/* table: keep "not mentioned" on one line */
+.dir-table .na, .dir-table .blood-tag { white-space: nowrap; width: auto; min-width: max-content; }

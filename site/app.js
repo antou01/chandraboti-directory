@@ -838,7 +838,7 @@
           "<td>" + renderBloodTag(m.blood_group) + "</td>" +
           "<td>" + esc(formatDept(m)) + "</td>" +
           '<td><span class="session-value">' + esc(formatSessionBn(m.session)) + "</span></td>" +
-          "<td>" + esc(m.hall || "উল্লেখ নেই") + "</td>" +
+          "<td>" + (m.hall ? esc(m.hall) : '<span class="na">উল্লেখ নেই</span>') + "</td>" +
           "</tr>"
         );
       })
