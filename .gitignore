@@ -62,6 +62,7 @@ WhatsApp Image*
 *.gif
 *.svg
 !site/assets/logo.svg
+!site/assets/logo-mark.svg
 !site/assets/landmarks/*.svg
 *.ico
 *.bmp

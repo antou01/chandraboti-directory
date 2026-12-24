@@ -121,7 +121,9 @@
     allLocalMembers: [],
     members: [],
     filtered: [],
-    view: "card",        // ডিফল্ট ভিউ = কার্ড
+    view: "card",
+    page: 1,
+    pageSize: 10,        // ডিফল্ট ভিউ = কার্ড
     sort: "name_asc",    // v5 ডিফল্ট সর্ট = বাংলা বর্ণমালায় নাম অনুযায়ী
     previewScope: "all", // "all" | "approved"
     search: "",
@@ -713,6 +715,7 @@
     // সর্ট প্রয়োগ (ডিফল্ট: সর্বশেষ সেশন আগে, একই সেশনে বাংলা নামের ক্রম)
     state.filtered.sort((a, b) => compareMembers(a, b, state.sort));
 
+    state.page = 1;
     updateMobileFilterBadge();
     const bloodLabel = state.blood ? " · গ্রুপ " + formatBloodDisplay(state.blood) : "";
     document.getElementById("resultsCount").innerHTML =
@@ -731,7 +734,7 @@
     const disp = formatBloodDisplay(ascii);
     const kind = bloodKindClass(ascii);
     const compat = BLOOD_COMPAT[ascii];
-    const tipText = compat ? "দিতে পারে: " + compat.tip : ascii ? "অসম্পূর্ণ তথ্য - যাচাই বাকি" : "";
+    const tipText = compat ? "দিতে পারে: " + compat.tip : "";
     const tipAttr = tipText ? ' data-tooltip="' + esc(tipText) + '"' : "";
     return (
       '<span class="blood-sticker ' +
@@ -817,7 +820,6 @@
           '">' +
           '<div class="session-group-head">' +
           '<h2 class="session-group-title">' + esc(g.label) + "</h2>" +
-          '<span class="session-group-count">' + toBnNum(g.items.length) + " জন</span>" +
           "</div>" +
           '<div class="cards-grid">' + g.items.map(renderSingleCard).join("") + "</div>" +
           "</section>"
@@ -859,14 +861,17 @@
       mount.innerHTML =
         '<div class="state-box">' +
         "<h3>কোনো মিল পাওয়া যায়নি</h3>" +
-        "<p>আপনার সার্চ বা ফিল্টারের সাথে মিলছে এমন কোনো অনুমোদিত সদস্য পাওয়া যায়নি।</p>" +
+        "<p>আপনার সার্চ বা ফিল্টারের সাথে মিলছে এমন কোনো সদস্য পাওয়া যায়নি।</p>" +
         '<button type="button" class="btn btn-outline" id="emptyResetBtn">সব ফিল্টার রিসেট করুন</button>' +
         "</div>";
+      window.renderPager(mount, 0, state, renderDirectory);
       const btn = document.getElementById("emptyResetBtn");
       if (btn) btn.addEventListener("click", resetFilters);
       return;
     }
-    mount.innerHTML = state.view === "table" ? renderTable(state.filtered) : renderCards(state.filtered);
+    const pageItems = window.pageSlice(state.filtered, state);
+    mount.innerHTML = state.view === "table" ? renderTable(pageItems) : renderCards(pageItems);
+    window.renderPager(mount, state.filtered.length, state, renderDirectory);
   }
 
   function resetFilters() {
@@ -1194,7 +1199,7 @@
       if (error) throw error;
       state.mode = "supabase";
       showBanner("supabase");
-      return mergeDisplayDuplicates(data || []);
+      return data || [];
     }
 
     // (খ) localhost / 127.0.0.1-এ চললে -> /__local_members.json (ফোন-বিহীন লোকাল প্রিভিউ)

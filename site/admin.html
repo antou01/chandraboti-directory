@@ -28,10 +28,10 @@
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand-group">
-        <img src="assets/logo.svg" alt="চন্দ্রাবতী" class="brand-logo admin-header-logo" />
+        <a href="index.html" aria-label="চন্দ্রাবতী হোম"><img src="assets/logo-mark.svg" alt="চন্দ্রাবতী" class="brand-logo admin-header-logo" /></a>
         <div class="brand-text">
           <h1 id="adminOrgTitle">চন্দ্রাবতী - অ্যাডমিন প্যানেল</h1>
-          <p class="subtitle">সদস্য ব্যবস্থাপনা, যাচাই, ডিপার্টমেন্ট বাল্ক-ফিক্স ও যোগাযোগ কেন্দ্র</p>
+          <p class="subtitle">সদস্য ব্যবস্থাপনা, ডিপার্টমেন্ট বাল্ক-ফিক্স ও যোগাযোগ কেন্দ্র</p>
         </div>
       </div>
       <div class="header-actions">
@@ -49,7 +49,7 @@
   <main id="mainContent" class="container">
     <!-- লগইন ভিউ (কোনো হার্ডকোডেড পাসওয়ার্ড নেই) -->
     <section id="loginSection" class="login-shell">
-      <img src="assets/logo.svg" alt="চন্দ্রাবতী" class="brand-logo login-logo" />
+      <a href="index.html" aria-label="চন্দ্রাবতী হোম"><img src="assets/logo-mark.svg" alt="চন্দ্রাবতী" class="brand-logo login-logo" /></a>
       <h2>সুরক্ষিত অ্যাডমিন লগইন</h2>
       <p>শুধুমাত্র Supabase Auth ও <code>admin_users</code> তালিকাভুক্ত অনুমোদিত অ্যাডমিন প্রবেশ করতে পারবেন।</p>
 
@@ -67,7 +67,10 @@
         </div>
         <div class="field-group">
           <label for="loginPassword">পাসওয়ার্ড</label>
-          <input type="password" id="loginPassword" class="form-control" autocomplete="current-password" required placeholder="••••••••" />
+          <div class="password-row">
+            <input type="password" id="loginPassword" class="form-control" autocomplete="current-password" required placeholder="••••••••" />
+            <button type="button" class="btn btn-outline btn-sm" id="togglePasswordBtn" aria-pressed="false">দেখুন</button>
+          </div>
         </div>
         <div id="loginError" class="form-error hidden" role="alert"></div>
         <button type="submit" class="btn btn-primary" id="loginSubmitBtn">লগইন করুন</button>
@@ -95,10 +98,6 @@
           <span class="stat-value bad" id="adStatRejected">০</span>
         </div>
         <div class="stat-card">
-          <span class="stat-label">Needs Review</span>
-          <span class="stat-value info" id="adStatReview">০</span>
-        </div>
-        <div class="stat-card">
           <span class="stat-label">ফোন নাম্বার আছে</span>
           <span class="stat-value ok" id="adStatPhone">০</span>
         </div>
@@ -107,7 +106,7 @@
       <!-- Bulk ডিপার্টমেন্ট ফিক্স টুল -->
       <section class="panel bulk-panel" aria-label="Bulk ডিপার্টমেন্ট ফিক্স টুল">
         <h3>Bulk ডিপার্টমেন্ট ফিক্স টুল</h3>
-        <p>সংক্ষিপ্ত কোড বা PDF-কাটা ডিপার্টমেন্ট নাম সিলেক্ট করে এক ক্লিকে সব ম্যাচিং রো-এর পূর্ণরূপ আপডেট করুন ও <code>needs_review = false</code> করুন।</p>
+        <p>সংক্ষিপ্ত কোড বা PDF-কাটা ডিপার্টমেন্ট নাম সিলেক্ট করে এক ক্লিকে সব ম্যাচিং রো-এর পূর্ণরূপ আপডেট করুন।</p>
         <div class="bulk-grid">
           <div class="field-group">
             <label for="bulkField">কোন কলাম ম্যাচ করবেন</label>
@@ -131,10 +130,6 @@
           </div>
         </div>
         <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;">
-          <label class="check-inline">
-            <input type="checkbox" id="bulkClearReview" checked />
-            আপডেটের সাথে <code>needs_review = false</code> করে দাও
-          </label>
           <span id="bulkMatchCount" class="form-hint"></span>
         </div>
       </section>
@@ -144,7 +139,7 @@
         <div class="controls-top" style="margin-bottom:0;">
           <div class="search-box">
             <label for="adSearch" class="sr-only">সদস্য খুঁজুন</label>
-            <input type="search" id="adSearch" class="search-input" placeholder="নাম, ফোন নাম্বার, ডিপার্টমেন্ট, সেশন, হল বা রিভিউ নোট খুঁজুন..." autocomplete="off" />
+            <input type="search" id="adSearch" class="search-input" placeholder="নাম, ফোন নাম্বার, ডিপার্টমেন্ট, সেশন, হল খুঁজুন..." autocomplete="off" />
           </div>
           <div class="toolbar-group">
             <button type="button" class="btn btn-primary" id="adAddBtn">+ নতুন সদস্য যোগ</button>
@@ -160,14 +155,6 @@
               <option value="pending">Pending</option>
               <option value="approved">Approved</option>
               <option value="rejected">Rejected</option>
-            </select>
-          </div>
-          <div class="field-group">
-            <label for="adReviewFilter">রিভিউ ফ্ল্যাগ</label>
-            <select id="adReviewFilter" class="filter-select">
-              <option value="">সব এন্ট্রি</option>
-              <option value="review">Needs Review</option>
-              <option value="clean">রিভিউ সম্পন্ন</option>
             </select>
           </div>
           <div class="field-group">
@@ -228,6 +215,16 @@
             <button type="button" class="btn btn-success btn-sm" id="exportCsvBtn">Export CSV (ফোনসহ)</button>
           </div>
         </div>
+      </section>
+
+      <section class="panel" aria-label="অ্যাডমিন ব্যবস্থাপনা">
+        <h3>অ্যাডমিন যোগ করুন</h3>
+        <p>প্রথমে <a href="https://supabase.com/dashboard/project/eggeaggnpbtkzxxnfgfl/auth/users" target="_blank" rel="noopener">Supabase-এ ইউজার তৈরি করুন</a> (Add user, Auto Confirm চালু)। তারপর সেই ইমেইল নিচে দিন।</p>
+        <form id="addAdminForm" class="add-admin-form">
+          <input type="email" id="newAdminEmail" class="form-control" placeholder="নতুন অ্যাডমিনের ইমেইল" aria-label="নতুন অ্যাডমিনের ইমেইল" required />
+          <button type="submit" class="btn btn-primary">অ্যাডমিন করুন</button>
+        </form>
+        <ul id="adminList" class="admin-list"></ul>
       </section>
 
       <div class="results-bar">
@@ -309,16 +306,6 @@
                 <option value="rejected">Rejected</option>
               </select>
             </div>
-            <div class="field-group" style="justify-content:center;">
-              <label class="check-inline" style="margin-top:20px;">
-                <input type="checkbox" id="mNeedsReview" />
-                <code>needs_review = true</code> (রিভিউ বাকি)
-              </label>
-            </div>
-            <div class="field-group full">
-              <label for="mReviewNote">রিভিউ নোট (review_note)</label>
-              <textarea id="mReviewNote" class="form-control" maxlength="1000"></textarea>
-            </div>
             <div class="field-group full">
               <label for="mNotes">অতিরিক্ত নোট / উৎস / ঠিকানা (notes)</label>
               <textarea id="mNotes" class="form-control" maxlength="1000"></textarea>
@@ -360,6 +347,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
+  <script src="ui.js"></script>
   <script src="admin.js"></script>
 </body>
 </html>

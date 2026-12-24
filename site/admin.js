@@ -14,6 +14,8 @@
   const BN_TO_EN = { "০": "0", "১": "1", "২": "2", "৩": "3", "৪": "4", "৫": "5", "৬": "6", "৭": "7", "৮": "8", "৯": "9" };
 
   const state = {
+    page: 1,
+    pageSize: 10,
     client: null,
     user: null,
     members: [],
@@ -236,6 +238,7 @@
     document.getElementById("loginSection").classList.add("hidden");
     document.getElementById("dashboardSection").classList.remove("hidden");
     await loadAllMembers();
+    await loadAdmins();
   }
 
   function showLoginView() {
@@ -341,9 +344,6 @@
     document.getElementById("adStatRejected").textContent = toBnNum(
       list.filter((m) => m.status === "rejected").length
     );
-    document.getElementById("adStatReview").textContent = toBnNum(
-      list.filter((m) => Boolean(m.needs_review)).length
-    );
     document.getElementById("adStatPhone").textContent = toBnNum(
       list.filter((m) => Boolean(String(m.phone || "").trim())).length
     );
@@ -406,7 +406,6 @@
     const field = document.getElementById("bulkField").value;
     const matchVal = document.getElementById("bulkMatchValue").value;
     const newFull = document.getElementById("bulkNewFull").value.trim();
-    const clearReview = document.getElementById("bulkClearReview").checked;
 
     if (!matchVal) {
       showToast("প্রথমে পরিবর্তনের জন্য একটি ডিপার্টমেন্ট মান সিলেক্ট করুন।", "warn");
@@ -429,7 +428,6 @@
     btn.textContent = "আপডেট হচ্ছে...";
     try {
       const patch = { department_full: newFull };
-      if (clearReview) patch.needs_review = false;
       const client = getClient();
       const { error } = await client.from("members").update(patch).eq(field, matchVal);
       if (error) throw error;
@@ -449,7 +447,6 @@
   function applyFilters() {
     const q = toEnDigits(document.getElementById("adSearch").value).toLowerCase().trim();
     const st = document.getElementById("adStatusFilter").value;
-    const rev = document.getElementById("adReviewFilter").value;
     const bg = document.getElementById("adBloodFilter").value;
     const sess = document.getElementById("adSessionFilter").value;
     const hall = document.getElementById("adHallFilter").value;
@@ -458,8 +455,6 @@
 
     state.filtered = state.members.filter((m) => {
       if (st && m.status !== st) return false;
-      if (rev === "review" && !m.needs_review) return false;
-      if (rev === "clean" && m.needs_review) return false;
       if (bg && String(m.blood_group || "").trim().toUpperCase() !== bg) return false;
       if (sess && (m.session || "").trim() !== sess) return false;
       if (hall && (m.hall || "").trim() !== hall) return false;
@@ -479,7 +474,6 @@
             m.department_short,
             m.session,
             m.hall,
-            m.review_note,
             m.notes
           ].join(" ")
         ).toLowerCase();
@@ -495,6 +489,7 @@
       toBnNum(state.members.length) +
       " জন)";
 
+    state.page = 1;
     renderTable();
   }
 
@@ -531,11 +526,12 @@
     const mount = document.getElementById("adTableMount");
     if (!state.filtered.length) {
       mount.innerHTML =
-        '<div class="state-box"><h3>কোনো রেকর্ড পাওয়া যায়নি</h3><p>ফিল্টার পরিবর্তন করে আবার দেখুন।</p></div>';
+        '<div class="state-box"><h3>কোনো রেকর্ড পাওয়া যায়নি</h3><p>ফিল্টার পরিবর্তন করে আবার দেখুন।</p></div>';
+      window.renderPager(mount, 0, state, renderTable);
       return;
     }
 
-    const rows = state.filtered
+    const rows = window.pageSlice(state.filtered, state)
       .map((m) => {
         const stClass =
           m.status === "approved"
@@ -543,12 +539,7 @@
             : m.status === "rejected"
             ? "status-rejected"
             : "status-pending";
-        const reviewChip = m.needs_review
-          ? '<br><span class="status-chip status-review">Needs Review</span>'
-          : "";
-        const noteHtml = m.review_note
-          ? '<span class="note-preview">রিভিউ: ' + esc(m.review_note.slice(0, 120)) + (m.review_note.length > 120 ? "…" : "") + "</span>"
-          : m.notes
+        const noteHtml = m.notes
           ? '<span class="note-preview">' + esc(m.notes.slice(0, 100)) + (m.notes.length > 100 ? "…" : "") + "</span>"
           : "";
 
@@ -562,7 +553,7 @@
           "<td>" + esc(m.session || "-") + "</td>" +
           "<td>" + esc(m.hall || "-") + "</td>" +
           '<td class="phone-cell">' + renderPhoneCell(m.phone) + "</td>" +
-          '<td><span class="status-chip ' + stClass + '">' + statusLabel(m.status) + "</span>" + reviewChip + "</td>" +
+          '<td><span class="status-chip ' + stClass + '">' + statusLabel(m.status) + "</span>" + "</td>" +
           '<td><div class="row-actions">' +
           '<button type="button" class="mini-btn" data-edit="' + esc(m.id) + '">এডিট</button>' +
           (m.status !== "approved"
@@ -585,6 +576,7 @@
       "</tr></thead>" +
       "<tbody>" + rows + "</tbody>" +
       "</table></div>";
+    window.renderPager(mount, state.filtered.length, state, renderTable);
   }
 
   /* -------- Bulk Copy & CSV Export (UTF-8 BOM) -------- */
@@ -636,8 +628,6 @@
       "hall",
       "phone",
       "status",
-      "needs_review",
-      "review_note",
       "notes"
     ];
     const lines = [headers.map(csvSafeCell).join(",")];
@@ -660,8 +650,6 @@
           csvSafeCell(m.hall),
           phoneCell,
           csvSafeCell(m.status),
-          csvSafeCell(m.needs_review ? "true" : "false"),
-          csvSafeCell(m.review_note),
           csvSafeCell(m.notes)
         ].join(",")
       );
@@ -700,8 +688,6 @@
     document.getElementById("mHall").value = isEdit ? member.hall || "" : "";
     document.getElementById("mPhone").value = isEdit ? member.phone || "" : "";
     document.getElementById("mStatus").value = isEdit ? member.status || "pending" : "approved";
-    document.getElementById("mNeedsReview").checked = isEdit ? Boolean(member.needs_review) : false;
-    document.getElementById("mReviewNote").value = isEdit ? member.review_note || "" : "";
     document.getElementById("mNotes").value = isEdit ? member.notes || "" : "";
 
     document.getElementById("memberModal").classList.remove("hidden");
@@ -746,8 +732,7 @@
       hall: document.getElementById("mHall").value.trim(),
       phone: normPhone,
       status: document.getElementById("mStatus").value,
-      needs_review: document.getElementById("mNeedsReview").checked,
-      review_note: document.getElementById("mReviewNote").value.trim(),
+      needs_review: false,
       notes: document.getElementById("mNotes").value.trim()
     };
 
@@ -825,7 +810,6 @@
   function resetFilters() {
     document.getElementById("adSearch").value = "";
     document.getElementById("adStatusFilter").value = "";
-    document.getElementById("adReviewFilter").value = "";
     document.getElementById("adBloodFilter").value = "";
     document.getElementById("adSessionFilter").value = "";
     document.getElementById("adHallFilter").value = "";
@@ -834,14 +818,48 @@
     applyFilters();
   }
 
+  /* -------- অ্যাডমিন তালিকা ও যোগ -------- */
+  async function loadAdmins() {
+    const box = document.getElementById("adminList");
+    const { data, error } = await getClient().rpc("list_admins");
+    box.innerHTML = error
+      ? "<li>তালিকা দেখতে আগে ডাটাবেস আপডেট SQL চালাতে হবে।</li>"
+      : (data || []).map((a) => "<li>" + esc(a.email) + "</li>").join("");
+  }
+
+  async function handleAddAdmin(e) {
+    e.preventDefault();
+    const input = document.getElementById("newAdminEmail");
+    const email = input.value.trim();
+    if (!email) return;
+    if (!window.confirm(email + " - একে অ্যাডমিন করলে সব সদস্যের ফোন নম্বর দেখতে ও তথ্য মুছতে পারবেন। করবেন?")) return;
+    const { data, error } = await getClient().rpc("add_admin", { target_email: email });
+    if (error) return showToast("যোগ করা যায়নি। ডাটাবেস আপডেট SQL চালানো হয়েছে কিনা দেখুন।", "error");
+    if (data === "no_user") return showToast("এই ইমেইলের ইউজার নেই। আগে Supabase-এ ইউজার তৈরি করুন।", "warn");
+    input.value = "";
+    showToast("অ্যাডমিন যোগ হয়েছে।", "success");
+    await loadAdmins();
+  }
+
+  function togglePassword() {
+    const input = document.getElementById("loginPassword");
+    const btn = document.getElementById("togglePasswordBtn");
+    const show = input.type === "password";
+    input.type = show ? "text" : "password";
+    btn.textContent = show ? "লুকান" : "দেখুন";
+    btn.setAttribute("aria-pressed", String(show));
+  }
+
   function bindEvents() {
+    document.getElementById("addAdminForm").addEventListener("submit", handleAddAdmin);
+    document.getElementById("togglePasswordBtn").addEventListener("click", togglePassword);
     document.getElementById("loginForm").addEventListener("submit", handleLogin);
     document.getElementById("logoutBtn").addEventListener("click", handleLogout);
     document.getElementById("adAddBtn").addEventListener("click", () => openMemberModal(null));
     document.getElementById("adRefreshBtn").addEventListener("click", loadAllMembers);
     document.getElementById("adResetBtn").addEventListener("click", resetFilters);
 
-    ["adSearch", "adStatusFilter", "adReviewFilter", "adBloodFilter", "adSessionFilter", "adHallFilter", "adDeptFilter", "adPhoneFilter"].forEach((id) => {
+    ["adSearch", "adStatusFilter", "adBloodFilter", "adSessionFilter", "adHallFilter", "adDeptFilter", "adPhoneFilter"].forEach((id) => {
       const el = document.getElementById(id);
       el.addEventListener(id === "adSearch" ? "input" : "change", applyFilters);
     });
