@@ -3391,3 +3391,10 @@ html body .hero-map { filter: none; animation: none; opacity: 0.85; scale: 1; }
   .hero { display: flex; flex-direction: column; }
   .hero-inner { order: -1; padding-bottom: 14px; }
 }
+
+/* footer credit: icon, role, then name on its own line */
+.site-footer .footer-credit { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.footer-credit .credit-icon { width: 30px; height: 30px; color: #fff; }
+.footer-credit .credit-role { display: block; font-size: 1rem; opacity: .85; }
+.footer-credit a { display: block; text-decoration: none; }
+html body .site-footer .footer-credit .credit-name { display: block; font-size: 1.45rem; font-weight: 700; line-height: 1.4; }
