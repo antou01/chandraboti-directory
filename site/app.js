@@ -1,5 +1,5 @@
 // =====================================================================
-// চন্দ্রাবতী পাবলিক ডিরেক্টরি — v3 (ডিপ-নেভি থিম, কার্ড ডিফল্ট ও স্টিকার ব্যাজ)
+// চন্দ্রাবতী পাবলিক ডিরেক্টরি - v3 (ডিপ-নেভি থিম, কার্ড ডিফল্ট ও স্টিকার ব্যাজ)
 // নিরাপত্তা:
 //   - শুধু public_members ভিউ (৯টি কলাম, approved) পড়া হয়; ফোন নম্বর নয়।
 //   - নতুন তথ্য জমা সরাসরি members টেবিলে status='pending', needs_review=false
@@ -250,7 +250,7 @@
     }, 3600);
   }
 
-  // দৃশ্যমান UI-তে কোনো সংক্ষিপ্ত কোড নয় — শুধু পূর্ণ বাংলা নাম
+  // দৃশ্যমান UI-তে কোনো সংক্ষিপ্ত কোড নয় - শুধু পূর্ণ বাংলা নাম
   function formatDept(m) {
     return (m.department_full || "").trim() || "উল্লেখ নেই";
   }
@@ -731,7 +731,7 @@
     const disp = formatBloodDisplay(ascii);
     const kind = bloodKindClass(ascii);
     const compat = BLOOD_COMPAT[ascii];
-    const tipText = compat ? "দিতে পারে: " + compat.tip : ascii ? "অসম্পূর্ণ তথ্য — যাচাই বাকি" : "";
+    const tipText = compat ? "দিতে পারে: " + compat.tip : ascii ? "অসম্পূর্ণ তথ্য - যাচাই বাকি" : "";
     const tipAttr = tipText ? ' data-tooltip="' + esc(tipText) + '"' : "";
     return (
       '<span class="blood-sticker ' +

@@ -182,7 +182,7 @@
       document.execCommand("copy");
       showToast(successMsg || "ক্লিপবোর্ডে কপি হয়েছে!", "success");
     } catch (_) {
-      showToast("কপি করা যায়নি — ম্যানুয়ালি কপি করুন।", "error");
+      showToast("কপি করা যায়নি - ম্যানুয়ালি কপি করুন।", "error");
     }
     ta.remove();
   }
@@ -191,7 +191,7 @@
     if (m.department_full && m.department_short) {
       return m.department_full + " (" + m.department_short + ")";
     }
-    return m.department_full || m.department_short || "—";
+    return m.department_full || m.department_short || "-";
   }
 
   function deptFilterKey(m) {
@@ -552,15 +552,15 @@
           ? '<span class="note-preview">' + esc(m.notes.slice(0, 100)) + (m.notes.length > 100 ? "…" : "") + "</span>"
           : "";
 
-        const displayPrimary = (m.name_bn || m.name || m.name_en || "—").trim();
+        const displayPrimary = (m.name_bn || m.name || m.name_en || "-").trim();
         const displayEn = m.name_en && m.name_en !== displayPrimary ? '<span class="name-en-sub">' + esc(m.name_en) + "</span>" : "";
         return (
           "<tr>" +
           "<td><strong>" + esc(displayPrimary) + "</strong>" + displayEn + noteHtml + "</td>" +
-          "<td>" + esc(m.blood_group || "—") + "</td>" +
+          "<td>" + esc(m.blood_group || "-") + "</td>" +
           "<td>" + esc(deptDisplay(m)) + "</td>" +
-          "<td>" + esc(m.session || "—") + "</td>" +
-          "<td>" + esc(m.hall || "—") + "</td>" +
+          "<td>" + esc(m.session || "-") + "</td>" +
+          "<td>" + esc(m.hall || "-") + "</td>" +
           '<td class="phone-cell">' + renderPhoneCell(m.phone) + "</td>" +
           '<td><span class="status-chip ' + stClass + '">' + statusLabel(m.status) + "</span>" + reviewChip + "</td>" +
           '<td><div class="row-actions">' +
@@ -907,7 +907,7 @@
 
   async function init() {
     document.getElementById("adminOrgTitle").textContent =
-      (CFG.ORG_NAME || "চন্দ্রাবতী") + " — অ্যাডমিন প্যানেল";
+      (CFG.ORG_NAME || "চন্দ্রাবতী") + " - অ্যাডমিন প্যানেল";
     syncThemeButton();
     bindEvents();
     loadDuReferenceForAdmin();
