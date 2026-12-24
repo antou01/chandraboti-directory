@@ -3277,3 +3277,5 @@ html[data-theme="dark"] .footer-nav a {
     gap: 12px;
   }
 }
+
+.footer-credit a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
