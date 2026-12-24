@@ -15,15 +15,27 @@
     if (old) old.remove();
     if (total <= 10) return;
     var pages = Math.ceil(total / state.pageSize);
+    var sizes = state.sizes || [10, 20];
+    var p = state.page;
+    var from = Math.max(1, Math.min(p - 1, pages - 2));
+    var nums = [];
+    for (var i = from; i <= Math.min(pages, from + 2); i++) nums.push(i);
+    if (nums[0] > 1) nums = (nums[0] > 2 ? [1, 0] : [1]).concat(nums);
+    var last = nums[nums.length - 1];
+    if (last < pages) nums = nums.concat(last < pages - 1 ? [0, pages] : [pages]);
+    var pageBtn = function (to, label, name, off) {
+      return '<button type="button" class="page-btn' + (to === p && !name ? " active" : "") + '" data-page="' + to + '"' +
+        (name ? ' aria-label="' + name + '"' : "") + (to === p && !name ? ' aria-current="page"' : "") + (off ? " disabled" : "") + ">" + label + "</button>";
+    };
     var nav = document.createElement("nav");
     nav.className = "pager";
     nav.setAttribute("aria-label", "পাতা");
     nav.innerHTML =
-      '<button type="button" class="btn btn-outline btn-sm" data-go="-1"' + (state.page <= 1 ? " disabled" : "") + ">← আগের</button>" +
-      '<span class="pager-info">পাতা ' + bn(state.page) + " / " + bn(pages) + "</span>" +
-      '<button type="button" class="btn btn-outline btn-sm" data-go="1"' + (state.page >= pages ? " disabled" : "") + ">পরের →</button>" +
+      pageBtn(p - 1, "‹", "আগের পাতা", p <= 1) +
+      nums.map(function (n) { return n ? pageBtn(n, bn(n)) : '<span class="page-gap">…</span>'; }).join("") +
+      pageBtn(p + 1, "›", "পরের পাতা", p >= pages) +
       '<select class="sort-select" aria-label="প্রতি পাতায় কতজন">' +
-      [10, 20].map(function (n) { return '<option value="' + n + '"' + (n === state.pageSize ? " selected" : "") + ">" + bn(n) + " জন করে</option>"; }).join("") +
+      sizes.map(function (n) { return '<option value="' + n + '"' + (n === state.pageSize ? " selected" : "") + ">" + bn(n) + " জন করে</option>"; }).join("") +
       "</select>";
     var go = function () {
       onChange();
@@ -31,9 +43,9 @@
       window.scrollTo({ top: top, behavior: "smooth" });
     };
     nav.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-go]");
+      var b = e.target.closest("[data-page]");
       if (!b) return;
-      state.page += Number(b.getAttribute("data-go"));
+      state.page = Number(b.getAttribute("data-page"));
       go();
     });
     nav.querySelector("select").addEventListener("change", function (e) {
@@ -50,10 +62,32 @@
   btn.className = "to-top";
   btn.setAttribute("aria-label", "উপরে যান");
   btn.title = "উপরে যান";
-  btn.textContent = "↑";
+  btn.innerHTML =
+    '<svg viewBox="0 0 56 56" aria-hidden="true">' +
+    '<circle class="ring-bg" cx="28" cy="28" r="25"/>' +
+    '<circle class="ring" cx="28" cy="28" r="25" pathLength="100"/>' +
+    '<path class="chev" d="M19 28l9-9 9 9"/>' +
+    '<path class="river" d="M18 36q5-4 10 0t10 0"/></svg>';
   btn.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
   document.body.appendChild(btn);
-  var sync = function () { btn.classList.toggle("show", window.scrollY > 500); };
+  var sync = function () {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    btn.classList.toggle("show", window.scrollY > 500);
+    btn.style.setProperty("--p", max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0);
+  };
   window.addEventListener("scroll", sync, { passive: true });
   sync();
+
+  // ফুটারে তিন স্থাপনা, নরসুন্দার ঢেউয়ের উপর এক লাইন আর্টে
+  var footer = document.querySelector(".site-footer");
+  if (footer) {
+    var scene = document.createElement("div");
+    scene.className = "footer-scene";
+    scene.setAttribute("aria-hidden", "true");
+    scene.innerHTML =
+      '<div class="scene-marks">' +
+      ["chandrabati", "shahidi-masjid", "pagla-masjid"].map(function (n) { return '<img src="assets/landmarks/' + n + '.svg" alt="" />'; }).join("") +
+      '</div><div class="scene-river"></div>';
+    footer.insertBefore(scene, footer.firstChild);
+  }
 })();

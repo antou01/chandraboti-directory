@@ -16,6 +16,7 @@
   const state = {
     page: 1,
     pageSize: 10,
+    sizes: [10, 20, 50, 100],
     client: null,
     user: null,
     members: [],
@@ -850,7 +851,23 @@
     btn.setAttribute("aria-pressed", String(show));
   }
 
+  // PDF: ফিল্টার করা সবাইকে এক তালিকায় প্রিন্ট ডায়ালগে পাঠায়
+  function printPdf() {
+    if (!state.filtered.length) return showToast("প্রিন্ট করার মতো কেউ নেই।", "warn");
+    const size = state.pageSize;
+    const page = state.page;
+    state.pageSize = state.filtered.length;
+    renderTable();
+    window.addEventListener("afterprint", () => {
+      state.pageSize = size;
+      state.page = page;
+      renderTable();
+    }, { once: true });
+    window.print();
+  }
+
   function bindEvents() {
+    document.getElementById("printPdfBtn").addEventListener("click", printPdf);
     document.getElementById("addAdminForm").addEventListener("submit", handleAddAdmin);
     document.getElementById("togglePasswordBtn").addEventListener("click", togglePassword);
     document.getElementById("loginForm").addEventListener("submit", handleLogin);
