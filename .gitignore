@@ -1,0 +1,70 @@
+# === কঠোর প্রাইভেসি ও গোপন ডেটা (কখনোই Git/GitHub-এ যাবে না) ===
+raw_data/
+private_import/
+cleaned_members.csv
+**/cleaned_members.csv
+seed_members.sql
+**/seed_members.sql
+DEPARTMENT_CHECK.md
+FINAL_REPORT.md
+
+# === মাল্টি-AI হ্যান্ডঅফ ও ডেভেলপার টুল ===
+ai_handoff/
+dev_tools/
+dev_tools/local_preview_members.json
+AGENTS.md
+CLAUDE.md
+
+# === সিক্রেট, কী ও এনভায়রনমেন্ট ফাইল ===
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+*.secret
+*.secrets
+secrets.json
+service_role*
+
+# === লোকাল/এক্সট্র্যাক্টেড ডেটা ডাম্প ও টেম্প ফাইল ===
+*.csv
+*.xlsx
+*.xls
+*.docx
+*.doc
+*.pdf
+*.sqlite
+*.db
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.bak
+*.tmp
+
+# === ডিজাইন সোর্স ফাইল (কখনোই Git/GitHub-এ যাবে না) ===
+design_source/
+*.ai
+
+# === ইমেজ ফাইল কখনোই ওয়েবসাইট/রিপোতে যাবে না (শুধু অনুমোদিত লোগো ও ল্যান্ডমার্ক SVG) ===
+WhatsApp Image*
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.svg
+!site/assets/logo.svg
+!site/assets/landmarks/*.svg
+*.ico
+*.bmp
+
+# === লোকাল AI টুল সেটিং ===
+.claude/

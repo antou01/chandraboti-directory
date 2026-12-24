@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>অ্যাডমিন প্যানেল — চন্দ্রাবতী ডিরেক্টরি</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.maateen.me" crossorigin />
+  <link rel="stylesheet" href="https://fonts.maateen.me/solaiman-lipi/font.css" />
+  <link rel="stylesheet" href="https://fonts.maateen.me/kalpurush/font.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("chandraboti_theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body class="admin-page">
+  <a href="#mainContent" class="skip-link">মূল কন্টেন্টে যান</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <img src="assets/logo.svg" alt="চন্দ্রাবতী" class="brand-logo admin-header-logo" />
+        <div class="brand-text">
+          <h1 id="adminOrgTitle">চন্দ্রাবতী — অ্যাডমিন প্যানেল</h1>
+          <p class="subtitle">সদস্য ব্যবস্থাপনা, যাচাই, ডিপার্টমেন্ট বাল্ক-ফিক্স ও যোগাযোগ কেন্দ্র</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost-light btn-icon-only btn-sm" id="themeToggleBtn" aria-label="ডার্ক মোড চালু করুন" aria-pressed="false" title="থিম পরিবর্তন করুন">
+          <svg class="icon icon-sm icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon icon-sm icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+        <span id="adminUserEmail" class="session-pill-info hidden"></span>
+        <a href="index.html" class="btn btn-ghost-light">← পাবলিক ডিরেক্টরি</a>
+        <button type="button" class="btn btn-light hidden" id="logoutBtn">লগআউট</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent" class="container">
+    <!-- লগইন ভিউ (কোনো হার্ডকোডেড পাসওয়ার্ড নেই) -->
+    <section id="loginSection" class="login-shell">
+      <img src="assets/logo.svg" alt="চন্দ্রাবতী" class="brand-logo login-logo" />
+      <h2>সুরক্ষিত অ্যাডমিন লগইন</h2>
+      <p>শুধুমাত্র Supabase Auth ও <code>admin_users</code> তালিকাভুক্ত অনুমোদিত অ্যাডমিন প্রবেশ করতে পারবেন।</p>
+
+      <div id="configWarning" class="notice-banner hidden" role="alert">
+        <div>
+          <strong>সেটআপ বাকি:</strong> এখনো <code>site/config.js</code>-এ Supabase Project URL ও Anon Key বসানো হয়নি।
+          বিস্তারিত নির্দেশনার জন্য প্রজেক্টের <code>HANDOVER.md</code> দেখুন।
+        </div>
+      </div>
+
+      <form id="loginForm" class="login-form" novalidate>
+        <div class="field-group">
+          <label for="loginEmail">অ্যাডমিন ইমেইল</label>
+          <input type="email" id="loginEmail" class="form-control" autocomplete="username" required placeholder="admin@example.com" />
+        </div>
+        <div class="field-group">
+          <label for="loginPassword">পাসওয়ার্ড</label>
+          <input type="password" id="loginPassword" class="form-control" autocomplete="current-password" required placeholder="••••••••" />
+        </div>
+        <div id="loginError" class="form-error hidden" role="alert"></div>
+        <button type="submit" class="btn btn-primary" id="loginSubmitBtn">লগইন করুন</button>
+      </form>
+    </section>
+
+    <!-- অ্যাডমিন ড্যাশবোর্ড (যাচাইকৃত অ্যাডমিন ছাড়া লুকানো) -->
+    <div id="dashboardSection" class="hidden">
+      <!-- স্ট্যাটাস কার্ড -->
+      <section class="admin-stats-grid" aria-label="অ্যাডমিন পরিসংখ্যান">
+        <div class="stat-card">
+          <span class="stat-label">মোট সদস্য</span>
+          <span class="stat-value" id="adStatTotal">০</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Approved</span>
+          <span class="stat-value ok" id="adStatApproved">০</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Pending</span>
+          <span class="stat-value warn" id="adStatPending">০</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Rejected</span>
+          <span class="stat-value bad" id="adStatRejected">০</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Needs Review</span>
+          <span class="stat-value info" id="adStatReview">০</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">ফোন নাম্বার আছে</span>
+          <span class="stat-value ok" id="adStatPhone">০</span>
+        </div>
+      </section>
+
+      <!-- Bulk ডিপার্টমেন্ট ফিক্স টুল -->
+      <section class="panel bulk-panel" aria-label="Bulk ডিপার্টমেন্ট ফিক্স টুল">
+        <h3>Bulk ডিপার্টমেন্ট ফিক্স টুল</h3>
+        <p>সংক্ষিপ্ত কোড বা PDF-কাটা ডিপার্টমেন্ট নাম সিলেক্ট করে এক ক্লিকে সব ম্যাচিং রো-এর পূর্ণরূপ আপডেট করুন ও <code>needs_review = false</code> করুন।</p>
+        <div class="bulk-grid">
+          <div class="field-group">
+            <label for="bulkField">কোন কলাম ম্যাচ করবেন</label>
+            <select id="bulkField" class="form-control">
+              <option value="department_short">সংক্ষিপ্ত কোড (short)</option>
+              <option value="department_full">ডিপার্টমেন্ট নাম (full)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="bulkMatchValue">বর্তমান মান সিলেক্ট করুন</label>
+            <select id="bulkMatchValue" class="form-control">
+              <option value="">নির্বাচন করুন...</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="bulkNewFull">নতুন পূর্ণরূপ (department_full)</label>
+            <input type="text" id="bulkNewFull" class="form-control" maxlength="180" placeholder="যেমন: Tourism and Hospitality Management" />
+          </div>
+          <div>
+            <button type="button" class="btn btn-primary" id="bulkApplyBtn">এক ক্লিকে আপডেট</button>
+          </div>
+        </div>
+        <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;">
+          <label class="check-inline">
+            <input type="checkbox" id="bulkClearReview" checked />
+            আপডেটের সাথে <code>needs_review = false</code> করে দাও
+          </label>
+          <span id="bulkMatchCount" class="form-hint"></span>
+        </div>
+      </section>
+
+      <!-- সার্চ, ফিল্টার ও অ্যাকশন টুলবার -->
+      <section class="panel" aria-label="সার্চ, ফিল্টার ও এক্সপোর্ট">
+        <div class="controls-top" style="margin-bottom:0;">
+          <div class="search-box">
+            <label for="adSearch" class="sr-only">সদস্য খুঁজুন</label>
+            <input type="search" id="adSearch" class="search-input" placeholder="নাম, ফোন নাম্বার, ডিপার্টমেন্ট, সেশন, হল বা রিভিউ নোট খুঁজুন..." autocomplete="off" />
+          </div>
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-primary" id="adAddBtn">+ নতুন সদস্য যোগ</button>
+            <button type="button" class="btn btn-outline" id="adRefreshBtn">রিফ্রেশ</button>
+          </div>
+        </div>
+
+        <div class="admin-filters-grid">
+          <div class="field-group">
+            <label for="adStatusFilter">স্ট্যাটাস</label>
+            <select id="adStatusFilter" class="filter-select">
+              <option value="">সব স্ট্যাটাস</option>
+              <option value="pending">Pending</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="adReviewFilter">রিভিউ ফ্ল্যাগ</label>
+            <select id="adReviewFilter" class="filter-select">
+              <option value="">সব এন্ট্রি</option>
+              <option value="review">Needs Review</option>
+              <option value="clean">রিভিউ সম্পন্ন</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="adBloodFilter">রক্তের গ্রুপ</label>
+            <select id="adBloodFilter" class="filter-select">
+              <option value="">সব গ্রুপ</option>
+              <option value="A+">A+</option>
+              <option value="A-">A-</option>
+              <option value="B+">B+</option>
+              <option value="B-">B-</option>
+              <option value="AB+">AB+</option>
+              <option value="AB-">AB-</option>
+              <option value="O+">O+</option>
+              <option value="O-">O-</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="adSessionFilter">সেশন</label>
+            <select id="adSessionFilter" class="filter-select">
+              <option value="">সব সেশন</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="adHallFilter">হল</label>
+            <select id="adHallFilter" class="filter-select">
+              <option value="">সব হল</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="adDeptFilter">ডিপার্টমেন্ট</label>
+            <select id="adDeptFilter" class="filter-select">
+              <option value="">সব ডিপার্টমেন্ট</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="adPhoneFilter">ফোন অবস্থা</label>
+            <select id="adPhoneFilter" class="filter-select">
+              <option value="">সব এন্ট্রি</option>
+              <option value="has">ফোন আছে</option>
+              <option value="missing">ফোন নেই</option>
+            </select>
+          </div>
+          <div class="field-group" style="justify-content:end;">
+            <button type="button" class="btn btn-outline" id="adResetBtn">ফিল্টার রিসেট</button>
+          </div>
+        </div>
+
+        <div class="toolbar-row">
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-outline btn-sm" id="bulkCopyCommaBtn">Bulk Copy ফোন (কমা)</button>
+            <button type="button" class="btn btn-outline btn-sm" id="bulkCopyNewlineBtn">Bulk Copy ফোন (নতুন লাইন)</button>
+          </div>
+          <div class="toolbar-group">
+            <label class="check-inline">
+              <input type="checkbox" id="csvKeepZero" checked />
+              Excel-এ শুরুর 0 ধরে রাখো
+            </label>
+            <button type="button" class="btn btn-success btn-sm" id="exportCsvBtn">Export CSV (ফোনসহ)</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="results-bar">
+        <span id="adResultsCount">লোড হচ্ছে...</span>
+        <span class="privacy-pill">গোপন অ্যাডমিন ভিউ • ফোন লক করা</span>
+      </div>
+
+      <section id="adTableMount" aria-live="polite" aria-busy="false">
+        <div class="state-box">
+          <div class="spinner" aria-hidden="true"></div>
+          <h3>সদস্য তালিকা লোড হচ্ছে...</h3>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- নতুন/এডিট সদস্য মডাল -->
+  <div id="memberModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="memberModalTitle">
+    <div class="modal-dialog wide">
+      <div class="modal-head">
+        <h2 id="memberModalTitle">সদস্য তথ্য</h2>
+        <button type="button" class="modal-close" id="closeMemberModal" aria-label="মডাল বন্ধ করুন">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="memberForm" novalidate>
+          <input type="hidden" id="mId" />
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="mNameBn">বাংলা নাম (name_bn) <span class="req-star">*</span></label>
+              <input type="text" id="mNameBn" class="form-control" maxlength="160" placeholder="বাংলায় পূর্ণ নাম" />
+            </div>
+            <div class="field-group">
+              <label for="mNameEn">ইংরেজি নাম (name_en)</label>
+              <input type="text" id="mNameEn" class="form-control" maxlength="160" placeholder="English Name" />
+            </div>
+            <div class="field-group full">
+              <label for="mName">মূল/ডিসপ্লে ফলব্যাক নাম (name)</label>
+              <input type="text" id="mName" class="form-control" maxlength="160" placeholder="খালি রাখলে বাংলা বা ইংরেজি নাম স্বয়ংক্রিয়ভাবে বসবে" />
+            </div>
+            <div class="field-group">
+              <label for="mBlood">রক্তের গ্রুপ</label>
+              <input type="text" id="mBlood" class="form-control" list="bloodList" maxlength="20" placeholder="যেমন: B+" />
+              <datalist id="bloodList">
+                <option value="A+"></option>
+                <option value="A-"></option>
+                <option value="B+"></option>
+                <option value="B-"></option>
+                <option value="AB+"></option>
+                <option value="AB-"></option>
+                <option value="O+"></option>
+                <option value="O-"></option>
+              </datalist>
+            </div>
+            <div class="field-group">
+              <label for="mSession">সেশন</label>
+              <input type="text" id="mSession" class="form-control" maxlength="30" placeholder="যেমন: 2021-22" />
+            </div>
+            <div class="field-group">
+              <label for="mDeptFull">ডিপার্টমেন্ট (পূর্ণ বাংলা নাম)</label>
+              <input type="text" id="mDeptFull" class="form-control" list="deptOptions" maxlength="180" placeholder="লিখলে পূর্ণ বাংলা তালিকা দেখাবে..." autocomplete="off" />
+            </div>
+            <div class="field-group">
+              <label for="mDeptShort">ডিপার্টমেন্ট কোড (অভ্যন্তরীণ)</label>
+              <input type="text" id="mDeptShort" class="form-control" maxlength="40" />
+            </div>
+            <div class="field-group">
+              <label for="mHall">হল</label>
+              <input type="text" id="mHall" class="form-control" list="hallOptions" maxlength="160" placeholder="লিখলে পূর্ণ বাংলা হলের তালিকা দেখাবে..." autocomplete="off" />
+            </div>
+            <div class="field-group">
+              <label for="mPhone">ফোন নাম্বার</label>
+              <input type="text" id="mPhone" class="form-control" maxlength="60" placeholder="01XXXXXXXXX" />
+            </div>
+            <div class="field-group">
+              <label for="mStatus">স্ট্যাটাস</label>
+              <select id="mStatus" class="form-control">
+                <option value="pending">Pending</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+              </select>
+            </div>
+            <div class="field-group" style="justify-content:center;">
+              <label class="check-inline" style="margin-top:20px;">
+                <input type="checkbox" id="mNeedsReview" />
+                <code>needs_review = true</code> (রিভিউ বাকি)
+              </label>
+            </div>
+            <div class="field-group full">
+              <label for="mReviewNote">রিভিউ নোট (review_note)</label>
+              <textarea id="mReviewNote" class="form-control" maxlength="1000"></textarea>
+            </div>
+            <div class="field-group full">
+              <label for="mNotes">অতিরিক্ত নোট / উৎস / ঠিকানা (notes)</label>
+              <textarea id="mNotes" class="form-control" maxlength="1000"></textarea>
+            </div>
+          </div>
+
+          <div id="memberFormError" class="form-error hidden" role="alert"></div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-outline" id="cancelMemberModal">বাতিল</button>
+            <button type="submit" class="btn btn-primary" id="saveMemberBtn">সংরক্ষণ করুন</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ডিলিট নিশ্চিতকরণ মডাল -->
+  <div id="deleteModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-dialog" style="max-width:440px;">
+      <div class="modal-head">
+        <h2 id="deleteModalTitle" style="color:var(--danger);">ডিলিট নিশ্চিতকরণ</h2>
+        <button type="button" class="modal-close" id="closeDeleteModal" aria-label="বন্ধ করুন">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-top:0;">আপনি কি নিশ্চিত যে <strong id="deleteMemberName"></strong>-এর রেকর্ডটি স্থায়ীভাবে মুছে ফেলতে চান? এটি আর ফিরিয়ে আনা যাবে না।</p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="cancelDeleteBtn">বাতিল</button>
+          <button type="button" class="btn btn-danger" id="confirmDeleteBtn">স্থায়ীভাবে ডিলিট করুন</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <datalist id="hallOptions"></datalist>
+  <datalist id="deptOptions"></datalist>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

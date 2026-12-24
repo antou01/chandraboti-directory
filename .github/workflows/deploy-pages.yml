@@ -1,0 +1,59 @@
+name: Deploy site to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "site/**"
+      - ".github/workflows/deploy-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify no restricted files or images inside site/
+        run: |
+          set -e
+          for forbidden in raw_data private_import cleaned_members.csv seed_members.sql DEPARTMENT_CHECK.md ai_handoff dev_tools AGENTS.md CLAUDE.md; do
+            if [ -e "site/$forbidden" ]; then
+              echo "::error::Forbidden path found in site/: $forbidden"
+              exit 1
+            fi
+          done
+          if find site -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.webp" -o -iname "*.gif" -o -iname "*.bmp" \) | grep -q .; then
+            echo "::error::Image files are not allowed inside site/"
+            exit 1
+          fi
+          if grep -rnE "sb_secret_[A-Za-z0-9_-]{10,}|c2VydmljZV9yb2xl|NlcnZpY2Vfcm9sZ|zZXJ2aWNlX3JvbG" site/; then
+            echo "::error::Secret or service_role key detected in site/ — only the anon/publishable key is allowed."
+            exit 1
+          fi
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload only site/ directory as artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

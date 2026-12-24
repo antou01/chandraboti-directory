@@ -1,0 +1,3279 @@
+/* =====================================================================
+   চন্দ্রাবতী সদস্য ও অ্যালামনাই ডিরেক্টরি — v3 ডিপ-নেভি ও কার্ড সিস্টেম
+   ইংরেজি অক্ষর/সংখ্যা: Times New Roman | বাংলা: SolaimanLipi / Kalpurush / Hind Siliguri
+   ===================================================================== */
+
+:root {
+  --primary: #102a43;        /* ক্লাসিক ডিপ নেভি ব্লু */
+  --primary-2: #1d4e89;      /* অ্যাক্টিভ/হোভার ব্লু */
+  --accent-soft: #ebf2fa;    /* হালকা ব্লু টিন্ট */
+  --bg: #f4f6fa;             /* পরিষ্কার হালকা কুল-গ্রে ব্যাকগ্রাউন্ড */
+  --surface: #ffffff;        /* কার্ড ও ইনপুট সারফেস */
+  --ink: #132030;            /* প্রধান লেখা */
+  --ink-muted: #526277;      /* সেকেন্ডারি লেখা */
+  --border: #cfd9e3;         /* লেটারপ্রেস পেপার-প্রেসড বর্ডার */
+  --border-strong: #b4c3d3;
+  --blood: #b42318;          /* শুধু রক্তের গ্রুপ স্টিকার ও সতর্কতায় */
+  --blood-dark: #911c13;
+  --blood-soft: #fef2f2;     /* পজিটিভ রক্তের স্টিকারের হালকা টিন্ট */
+  --blood-line: #eab8b3;
+
+  /* অ্যাডমিন স্টেট রঙ (সংযত নেভি/সবুজ/অ্যাম্বার) */
+  --ok: #1b5e3c;
+  --ok-bg: #eef7f2;
+  --ok-line: #bcdcc9;
+  --warn: #8a5308;
+  --warn-bg: #fdf6e9;
+  --warn-line: #e9d2a6;
+
+  --font-body: "Times New Roman", Times, "Liberation Serif", "SolaimanLipi", "Kalpurush", "Noto Sans Bengali", serif;
+  --font-display: "Times New Roman", Times, "Liberation Serif", "SolaimanLipi", "Kalpurush", "Noto Serif Bengali", serif;
+
+  --letterpress-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 1px 3px rgba(16, 42, 67, 0.06);
+  --letterpress-hover: 0 1px 0 rgba(255, 255, 255, 0.95) inset, 0 6px 16px rgba(16, 42, 67, 0.09);
+
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  background: var(--bg);
+  background-image: radial-gradient(rgba(16, 42, 67, 0.028) 1px, transparent 0);
+  background-size: 24px 24px;
+  color: var(--ink);
+  line-height: 1.56;
+  letter-spacing: normal;
+  min-height: 100vh;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.member-card img,
+.dir-table img {
+  display: none !important;
+}
+
+a {
+  color: var(--primary-2);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary-2);
+  outline-offset: 2px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 2000;
+  background: var(--primary);
+  color: #ffffff;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 12px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.container {
+  width: min(1240px, calc(100% - 36px));
+  margin: 0 auto;
+}
+
+/* Lucide থিন-স্ট্রোক আইকন */
+.icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.icon-sm {
+  width: 14px;
+  height: 14px;
+  stroke-width: 1.7;
+}
+
+.icon-lg {
+  width: 18px;
+  height: 18px;
+}
+
+/* =====================================================================
+   ১. পাতলা স্টিকি ন্যাভবার
+   ===================================================================== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 500;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 58px;
+  padding: 8px 0;
+}
+
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.3;
+  text-decoration: none !important;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.navbar-brand:hover {
+  color: var(--primary-2);
+}
+
+.brand-logo {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.nav-logo {
+  height: 32px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.hero-logo {
+  width: clamp(220px, 31vw, 330px);
+  height: auto;
+  margin: 0 auto;
+  filter: brightness(0) invert(1);
+  opacity: 0.98;
+}
+
+.admin-header-logo {
+  height: 34px;
+  width: auto;
+  flex-shrink: 0;
+  filter: brightness(0) invert(1);
+}
+
+.login-logo {
+  height: 48px;
+  width: auto;
+  margin: 0 auto 14px;
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* =====================================================================
+   ২. ডিপ-নেভি ব্লু হিরো ব্যানার + পূর্ণ-প্রস্থের হরাইজন স্কাইলাইন
+   ===================================================================== */
+.hero {
+  position: relative;
+  background: linear-gradient(180deg, #102a43 0%, #163a5f 65%, #102a43 100%);
+  color: #ffffff;
+  overflow: hidden;
+  border-bottom: 1px solid #0b1f33;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  padding: 26px 0 8px;
+  text-align: center;
+}
+
+/* কিশোরগঞ্জ জেলার ম্যাপ ওয়াটারমার্ক (ডেস্কটপে ডানে, ট্যাব/ফোনে পেছনে সেন্টারড) */
+.hero-map {
+  position: absolute;
+  z-index: 1;
+  right: max(24px, calc((100% - 1240px) / 2 + 18px));
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(180px, 17vw, 232px);
+  height: auto;
+  opacity: 0.25; /* 0.22–0.32 পরিসর */
+  filter: brightness(0) invert(1);
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 4.4vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: normal;
+  color: #ffffff;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+}
+
+.hero-subtitle {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.8vw, 1.22rem);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: normal;
+  color: #dbe8f6;
+}
+
+/* হিরোর নিচের পুরো প্রস্থজুড়ে সাদাটে লাইন আর্ট স্কাইলাইন */
+.hero-horizon {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-evenly;
+  gap: clamp(10px, 3vw, 48px);
+  padding: 2px clamp(12px, 5vw, 72px) 0;
+  margin-top: -12px;
+  pointer-events: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.hero-horizon.is-empty {
+  display: none;
+}
+
+.landmark-item {
+  flex: 0 1 auto;
+  height: clamp(58px, 7.6vw, 96px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-bottom: -1px;
+  opacity: 0.22; /* 0.18–0.24 পরিসর */
+  color: #ffffff;
+  filter: brightness(0) invert(1);
+}
+
+.landmark-item svg {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  display: block;
+}
+
+/* =====================================================================
+   ৩. পরিষ্কার সাদা স্ট্যাট বার (হিরোর ঠিক নিচেই প্রথম স্ক্রিনে দৃশ্যমান)
+   ===================================================================== */
+.stat-bar {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 3px double var(--border);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+}
+
+.stat-bar-inner {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  flex: 1 1 0;
+  min-width: 135px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 13px 18px;
+  border-right: 1px solid var(--border);
+}
+
+.stat-item:first-child {
+  padding-left: 0;
+}
+
+.stat-item:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.stat-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.stat-label .icon {
+  width: 14px;
+  height: 14px;
+  color: var(--primary-2);
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-value.is-blood-count {
+  color: var(--blood);
+}
+
+/* =====================================================================
+   বাটনসমূহ (লাল নয় — ডিপ নেভি ব্লু ও সফট ব্লু)
+   ===================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 7px 14px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  cursor: pointer;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--primary-2);
+  color: var(--primary);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.btn-primary:hover {
+  background: var(--primary-2);
+  border-color: var(--primary-2);
+  color: #ffffff;
+}
+
+.btn-soft {
+  background: var(--accent-soft);
+  color: var(--primary);
+  border-color: #c6d8ec;
+}
+
+.btn-soft:hover {
+  background: #dce8f6;
+  border-color: var(--primary-2);
+  color: var(--primary);
+}
+
+.btn-outline {
+  background: var(--surface);
+  color: var(--primary);
+  border-color: var(--border-strong);
+}
+
+.btn-outline:hover {
+  background: var(--accent-soft);
+  border-color: var(--primary-2);
+}
+
+.btn-success {
+  background: var(--ok);
+  color: #ffffff;
+  border-color: var(--ok);
+}
+
+.btn-success:hover {
+  background: #14492f;
+  border-color: #14492f;
+  color: #ffffff;
+}
+
+.btn-danger {
+  background: var(--blood);
+  color: #ffffff;
+  border-color: var(--blood);
+}
+
+.btn-danger:hover {
+  background: var(--blood-dark);
+  border-color: var(--blood-dark);
+  color: #ffffff;
+}
+
+.btn-sm {
+  padding: 5px 11px;
+  font-size: 0.86rem;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-link-subtle {
+  background: none;
+  border: none;
+  padding: 2px 0;
+  color: var(--primary-2);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-link-subtle:hover {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* =====================================================================
+   মেইন এরিয়া ও নোটিশ
+   ===================================================================== */
+main.container {
+  flex: 1;
+  padding: 22px 0 48px;
+}
+
+.notice-banner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 15px;
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  border: 1px solid #c6d8ec;
+  border-left: 3px solid var(--primary-2);
+  color: var(--primary);
+  font-size: 0.92rem;
+  margin-bottom: 18px;
+}
+
+.notice-banner strong {
+  color: var(--primary);
+}
+
+/* =====================================================================
+   ৪. দুই-কলামের ডিরেক্টরি লেআউট (বাম স্টিকি সাইডবার + ডান কার্ড গ্রিড)
+   ===================================================================== */
+.directory-layout {
+  display: grid;
+  grid-template-columns: 256px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.sidebar {
+  position: sticky;
+  top: 74px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  box-shadow: var(--letterpress-shadow);
+}
+
+.sidebar-search-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.search-box {
+  position: relative;
+}
+
+.search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: 9px 34px 9px 34px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.93rem;
+  min-height: 41px;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--primary-2);
+  box-shadow: 0 0 0 3px rgba(29, 78, 137, 0.14);
+}
+
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+.search-kbd {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 21px;
+  height: 21px;
+  padding: 0 5px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink-muted);
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.search-input:focus + .search-kbd,
+.search-kbd.hidden {
+  display: none;
+}
+
+.search-clear {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+}
+
+.search-clear:hover {
+  background: var(--accent-soft);
+  color: var(--primary);
+}
+
+/* মোবাইলে কোলাপসিবল ফিল্টার টগল বাটন */
+.mobile-filter-toggle {
+  display: none;
+}
+
+.filter-collapse {
+  margin-top: 14px;
+  display: grid;
+  gap: 12px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.field-group label,
+.sidebar-section-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.filter-select,
+.form-control {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.92rem;
+  min-height: 39px;
+}
+
+.filter-select:focus,
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary-2);
+  box-shadow: 0 0 0 3px rgba(29, 78, 137, 0.14);
+}
+
+/* সাইডবারে কমপ্যাক্ট ৪×২ রক্তের গ্রুপ বাটন গ্রিড */
+.blood-sidebar-block {
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.blood-all-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.blood-all-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.blood-grid-4x2 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 7px;
+}
+
+.blood-mini-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 5px 2px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  line-height: 1.25;
+  font-weight: 700;
+  font-size: 0.86rem;
+  transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.blood-mini-btn .mini-cnt {
+  font-size: 0.72rem;
+  font-weight: 600;
+  opacity: 0.86;
+  font-variant-numeric: tabular-nums;
+}
+
+.blood-mini-btn.is-pos {
+  background: var(--blood-soft);
+  color: var(--blood);
+  border-color: var(--blood-line);
+}
+
+.blood-mini-btn.is-neg {
+  background: var(--blood);
+  color: #ffffff;
+  border-color: var(--blood);
+}
+
+.blood-mini-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(16, 42, 67, 0.12);
+}
+
+.blood-mini-btn.active {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.sidebar-reset-btn {
+  width: 100%;
+  margin-top: 2px;
+}
+
+/* =====================================================================
+   ডানপাশের মূল ডিরেক্টরি কলাম
+   ===================================================================== */
+.directory-main {
+  min-width: 0;
+}
+
+.results-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.results-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+}
+
+.results-meta strong {
+  color: var(--primary);
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.privacy-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--accent-soft);
+  border: 1px solid #c6d8ec;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.privacy-badge .icon {
+  color: var(--primary-2);
+}
+
+.view-toggle {
+  display: inline-flex;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  border-right: 1px solid var(--border);
+  background: transparent;
+  color: var(--ink-muted);
+  padding: 6px 13px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.view-btn:last-child {
+  border-right: none;
+}
+
+.view-btn:hover {
+  background: var(--accent-soft);
+  color: var(--primary);
+}
+
+.view-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+/* =====================================================================
+   ৫. কার্ড ভিউ (সমান উচ্চতা, কোলনবিহীন .meta-box + ভাসমান স্টিকার ব্যাজ)
+   ===================================================================== */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+  align-items: stretch;
+  /* ডানপাশে -8px স্টিকার ওভারল্যাপের জন্য নিরাপদ প্যাডিং (কোনো ওভারফ্লো নয়!) */
+  padding: 4px 12px 6px 0;
+}
+
+.member-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid #c8d4e0;
+  border-top: 3px solid #102a43;
+  border-radius: 8px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 2px 6px rgba(16, 42, 67, 0.06);
+  break-inside: avoid;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.member-card:hover {
+  border-color: var(--primary-2);
+  border-top-color: var(--primary);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.95) inset, 0 7px 18px rgba(16, 42, 67, 0.1);
+  z-index: 5;
+}
+
+/* কার্ড হেডার (ডান কোণের রক্তের স্টিকারের জন্য নিরাপদ 80px প্যাডিং) */
+.card-head {
+  background: #f8fafc;
+  border-bottom: 1px solid #d9e2ec;
+  border-radius: 5px 5px 0 0;
+  padding: 13px 80px 11px 14px;
+  min-width: 0;
+}
+
+.card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px 14px;
+  min-width: 0;
+}
+
+/* পাশাপাশি সব কার্ডের নিচের সেশন ও হল বক্স একই সোজা লাইনে মিলবে */
+.meta-row-bottom {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: minmax(94px, 36%) minmax(0, 1fr);
+  gap: 8px;
+  align-items: stretch;
+}
+
+.meta-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background: #f4f7fa;
+  border: 1px solid #d9e2ec;
+  border-radius: 6px;
+  padding: 7px 10px 8px;
+  min-width: 0;
+}
+
+.meta-box-head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #526277;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1;
+  min-height: 16px;
+  margin-bottom: 5px;
+}
+
+.meta-icon-wrap {
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--primary-2);
+}
+
+.meta-icon-wrap svg {
+  width: 13px;
+  height: 13px;
+  display: block;
+}
+
+.meta-box-value {
+  color: #0e2439;
+  font-size: 14px;
+  font-weight: 700;
+  font-synthesis-weight: auto;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.meta-box-value.session-num {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ভাসমান স্ট্যাম্প/লেটারপ্রেস সিলমোহর রক্তের গ্রুপ ব্যাজ */
+.blood-sticker {
+  position: absolute;
+  top: 12px;
+  right: -8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 56px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 4px;
+  border: 1.5px solid #ffffff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.96rem;
+  line-height: 1;
+  letter-spacing: normal;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45) inset, 0 3px 8px rgba(16, 42, 67, 0.16);
+  transform: rotate(-3deg);
+  transform-origin: center;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  cursor: default;
+  z-index: 2;
+}
+
+.blood-sticker .icon {
+  width: 12px;
+  height: 12px;
+}
+
+.blood-sticker.is-pos {
+  background: var(--blood-soft);
+  color: var(--blood);
+  outline: 1px solid var(--blood-line);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 3px 8px rgba(16, 42, 67, 0.11);
+}
+
+.blood-sticker.is-neg {
+  background: var(--blood);
+  color: #ffffff;
+  outline: 1px solid var(--blood-dark);
+}
+
+.blood-sticker.is-unk {
+  background: var(--accent-soft);
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+}
+
+/* কার্ড বা স্টিকারে হোভার: হালকা স্কেল/সোজা হয়ে উঁচু হবে */
+.member-card:hover .blood-sticker,
+.blood-sticker:hover,
+.blood-sticker:focus-visible {
+  transform: rotate(0deg) scale(1.08) translateY(-2px);
+  box-shadow: 0 6px 14px rgba(16, 42, 67, 0.2);
+}
+
+/* স্টিকারের ছোট টুলটিপ (কাকে রক্ত দিতে পারবে) */
+.blood-sticker[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 9px);
+  right: 0;
+  background: var(--primary);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.4;
+  padding: 5px 9px;
+  border-radius: 5px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 4px 12px rgba(16, 42, 67, 0.22);
+  transition: opacity 0.16s ease;
+  z-index: 30;
+}
+
+.blood-sticker[data-tooltip]::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 4px);
+  right: 16px;
+  border: 5px solid transparent;
+  border-top-color: var(--primary);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+  z-index: 30;
+}
+
+.member-card:hover .blood-sticker[data-tooltip]::after,
+.blood-sticker[data-tooltip]:hover::after,
+.blood-sticker[data-tooltip]:focus-visible::after,
+.member-card:hover .blood-sticker[data-tooltip]::before,
+.blood-sticker[data-tooltip]:hover::before,
+.blood-sticker[data-tooltip]:focus-visible::before {
+  opacity: 1;
+}
+
+/* কার্ডের ভেতরে ১→৪ স্পষ্ট তথ্যের ক্রম */
+.card-name-zone {
+  padding-right: 78px; /* ডান কোণের স্টিকারের নিচে নাম চাপা না পড়তে */
+  min-width: 0;
+}
+
+.member-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.52;
+  letter-spacing: normal;
+  color: var(--primary);
+  overflow-wrap: anywhere;
+}
+
+.name-en-sub {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  font-weight: 400;
+  color: var(--ink-muted);
+  line-height: 1.48;
+  letter-spacing: normal;
+  margin-top: 1px;
+}
+
+.card-meta-list {
+  display: grid;
+  gap: 7px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.meta-row {
+  display: grid;
+  grid-template-columns: 16px 52px minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: start;
+  line-height: 1.48;
+  letter-spacing: normal;
+}
+
+.meta-row .icon {
+  width: 15px;
+  height: 15px;
+  display: block;
+  flex-shrink: 0;
+  margin-top: 3px; /* SolaimanLipi + Times New Roman অপটিক্যাল সেন্টার */
+  color: var(--primary-2);
+}
+
+.meta-label {
+  font-size: 13.5px;
+  font-weight: 400;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.meta-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.session-value {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* কার্ড স্কেলিটন লোডার (৪টি ক্লিন meta-box কার্ড) */
+.skeleton-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid #c8d4e0;
+  border-top: 3px solid #102a43;
+  border-radius: 8px;
+}
+
+.sk-head {
+  background: #f8fafc;
+  border-bottom: 1px solid #d9e2ec;
+  border-radius: 5px 5px 0 0;
+  padding: 13px 80px 11px 14px;
+  display: grid;
+  gap: 6px;
+}
+
+.sk-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px 14px;
+}
+
+.sk-box {
+  background: #f4f7fa;
+  border: 1px solid #d9e2ec;
+  border-radius: 6px;
+  padding: 9px 10px;
+  display: grid;
+  gap: 6px;
+}
+
+.sk-sticker {
+  position: absolute;
+  top: 12px;
+  right: -8px;
+  width: 54px;
+  height: 30px;
+  border-radius: 4px;
+  border: 1.5px solid #ffffff;
+  background: #e6edf5;
+  transform: rotate(-3deg);
+  animation: skPulse 1.35s ease-in-out infinite;
+}
+
+.sk-bar {
+  display: block;
+  height: 13px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #e7edf4 25%, #f3f6fa 50%, #e7edf4 75%);
+  background-size: 200% 100%;
+  animation: skPulse 1.35s ease-in-out infinite;
+}
+
+.sk-bar.title { height: 18px; width: 62%; }
+.sk-bar.sub   { height: 11px; width: 42%; }
+.sk-bar.lbl   { height: 10px; width: 42%; }
+.sk-bar.val   { height: 14px; width: 82%; }
+.sk-bar.val-sm { height: 14px; width: 68%; }
+
+@keyframes skPulse {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* টেবিল ভিউ ও ব্লাড ট্যাগ */
+.blood-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 5px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid transparent;
+}
+
+.blood-tag.is-pos {
+  background: var(--blood-soft);
+  color: var(--blood);
+  border-color: var(--blood-line);
+}
+
+.blood-tag.is-neg {
+  background: var(--blood);
+  color: #ffffff;
+  border-color: var(--blood);
+}
+
+.blood-tag.is-unk {
+  background: var(--accent-soft);
+  color: var(--ink-muted);
+  border-color: var(--border);
+  font-size: 0.78rem;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--letterpress-shadow);
+}
+
+.dir-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+  font-size: 0.94rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.dir-table th,
+.dir-table td {
+  padding: 11px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.dir-table thead th {
+  background: var(--accent-soft);
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.88rem;
+  border-bottom: 1px solid var(--border-strong);
+  white-space: nowrap;
+}
+
+.dir-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.dir-table tbody tr:hover {
+  background: #f8fbff;
+}
+
+.table-member-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--primary);
+}
+
+/* স্টেট মেসেজ */
+.state-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 42px 20px;
+  text-align: center;
+  color: var(--ink-muted);
+}
+
+.state-box h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--primary);
+}
+
+.state-box p {
+  margin: 0 0 14px;
+  font-size: 0.95rem;
+}
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  border: 2.5px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  margin: 0 auto 12px;
+  animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* =====================================================================
+   ফুটার / বটম ইউটিলিটি বার (ট্যাগলাইন ও প্রিন্ট বাটন এখানে)
+   ===================================================================== */
+.site-footer {
+  background: var(--surface);
+  border-top: 3px double var(--border);
+  padding: 20px 0 22px;
+  margin-top: auto;
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: var(--ink-muted);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+}
+
+.footer-top-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.footer-tagline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.footer-links {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* =====================================================================
+   মডাল, ব্লাড ম্যাচিং চার্ট ও টোস্ট
+   ===================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 42, 67, 0.56);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  z-index: 1000;
+}
+
+.modal-backdrop.hidden {
+  display: none !important;
+}
+
+.modal-dialog {
+  width: min(620px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: 0 18px 46px rgba(16, 42, 67, 0.22);
+}
+
+.modal-dialog.wide {
+  width: min(760px, 100%);
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 1;
+}
+
+.modal-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modal-head h2 .icon {
+  color: var(--primary-2);
+}
+
+.modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--primary);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.modal-close:hover {
+  background: var(--accent-soft);
+  border-color: var(--primary-2);
+}
+
+.modal-body {
+  padding: 20px;
+}
+
+.modal-note {
+  margin: 0 0 16px;
+  padding: 10px 13px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--primary);
+  font-size: 0.91rem;
+  border: 1px solid #c6d8ec;
+  border-left: 3px solid var(--primary-2);
+}
+
+.modal-note.blood-caution {
+  background: var(--blood-soft);
+  color: #7a1912;
+  border-color: var(--blood-line);
+  border-left-color: var(--blood);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.form-grid .full {
+  grid-column: 1 / -1;
+}
+
+textarea.form-control {
+  min-height: 82px;
+  resize: vertical;
+}
+
+.form-hint {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.req-star {
+  color: var(--primary-2);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.form-error {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--blood-soft);
+  color: var(--blood);
+  border: 1px solid var(--blood-line);
+  font-size: 0.9rem;
+}
+
+.form-error.hidden {
+  display: none !important;
+}
+
+.compat-table {
+  min-width: 540px;
+}
+
+/* টোস্ট */
+.toast-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: grid;
+  gap: 8px;
+  z-index: 1200;
+  max-width: min(380px, calc(100vw - 32px));
+}
+
+.toast {
+  background: var(--primary);
+  color: #ffffff;
+  padding: 11px 15px;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  line-height: 1.45;
+  border-left: 3px solid #93c5fd;
+  box-shadow: 0 8px 22px rgba(16, 42, 67, 0.25);
+}
+
+.toast.success { border-left-color: #34d399; }
+.toast.error   { border-left-color: #f87171; }
+.toast.warn    { border-left-color: #fbbf24; }
+
+/* =====================================================================
+   ৬. অ্যাডমিন প্যানেল (একই ডিপ-নেভি ব্লু প্যালেট ও Times New Roman + বাংলা)
+   ===================================================================== */
+.site-header {
+  background: linear-gradient(180deg, #102a43 0%, #163a5f 100%);
+  color: #ffffff;
+  padding: 22px 0;
+  border-bottom: 1px solid #0b1f33;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.brand-monogram {
+  display: none;
+}
+
+.brand-text h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.8vw, 1.95rem);
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.brand-text .subtitle {
+  margin: 2px 0 0;
+  font-size: 0.95rem;
+  color: #dbe8f6;
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.btn-ghost-light {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.btn-ghost-light:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #ffffff;
+}
+
+.btn-light {
+  background: #ffffff;
+  color: var(--primary);
+  border-color: #ffffff;
+}
+
+.btn-light:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-soft);
+  color: var(--primary);
+}
+
+.session-pill-info {
+  font-size: 0.85rem;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  padding: 4px 11px;
+  border-radius: 999px;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  margin-bottom: 18px;
+  box-shadow: var(--letterpress-shadow);
+}
+
+.login-shell {
+  max-width: 460px;
+  margin: 38px auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--primary);
+  border-radius: var(--radius-md);
+  padding: 28px 24px;
+  box-shadow: var(--letterpress-shadow), 0 8px 24px rgba(16, 42, 67, 0.06);
+}
+
+.login-shell h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.42rem;
+  color: var(--primary);
+}
+
+.login-shell p {
+  margin: 0 0 18px;
+  color: var(--ink-muted);
+  font-size: 0.94rem;
+}
+
+.login-form {
+  display: grid;
+  gap: 14px;
+}
+
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.admin-stats-grid .stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-shadow: var(--letterpress-shadow);
+}
+
+.admin-stats-grid .stat-value {
+  font-family: var(--font-display);
+  font-size: 1.48rem;
+}
+
+.stat-value.ok   { color: var(--ok); }
+.stat-value.warn { color: var(--warn); }
+.stat-value.bad  { color: var(--blood); }
+.stat-value.info { color: var(--primary-2); }
+
+.admin-filters-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.controls-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.check-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.bulk-panel {
+  border-left: 4px solid var(--primary-2);
+}
+
+.bulk-panel h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  color: var(--primary);
+}
+
+.bulk-panel p {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.bulk-grid {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: end;
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.status-approved { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-line); }
+.status-pending  { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-line); }
+.status-rejected { background: var(--blood-soft); color: var(--blood); border-color: var(--blood-line); }
+.status-review   { background: var(--accent-soft); color: var(--primary-2); border-color: #c6d8ec; margin-top: 4px; }
+
+.results-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  font-size: 0.93rem;
+  color: var(--ink-muted);
+}
+
+.results-bar strong {
+  color: var(--primary);
+}
+
+.privacy-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--primary);
+  border: 1px solid #c6d8ec;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.phone-cell { min-width: 215px; }
+.phone-number {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 5px;
+}
+.phone-actions { display: flex; flex-wrap: wrap; gap: 4px; }
+
+.mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 7px;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--primary);
+  cursor: pointer;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+.mini-btn:hover { border-color: var(--primary-2); background: var(--accent-soft); }
+.mini-btn.wa   { border-color: var(--ok-line); background: var(--ok-bg); color: var(--ok); }
+.mini-btn.call { border-color: #c6d8ec; background: var(--accent-soft); color: var(--primary-2); }
+.mini-btn.sms  { border-color: var(--warn-line); background: var(--warn-bg); color: var(--warn); }
+
+.row-actions { display: flex; flex-wrap: wrap; gap: 5px; min-width: 155px; }
+.note-preview {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  max-width: 240px;
+  overflow-wrap: anywhere;
+}
+.admin-table { min-width: 1080px; }
+
+/* =====================================================================
+   রেসপনসিভ ব্রেকপয়েন্ট
+   ===================================================================== */
+@media (max-width: 1080px) {
+  .directory-layout {
+    grid-template-columns: 236px minmax(0, 1fr);
+    gap: 18px;
+  }
+  .admin-stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .bulk-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .directory-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .sidebar {
+    position: static;
+  }
+  .sidebar-search-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .mobile-filter-toggle {
+    display: inline-flex;
+    min-height: 41px;
+  }
+  .filter-collapse {
+    display: none;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .filter-collapse.is-open {
+    display: grid;
+  }
+  .search-kbd {
+    display: none !important;
+  }
+  .stat-item {
+    flex: 1 1 50%;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .stat-item:nth-child(odd) {
+    padding-left: 0;
+  }
+  .stat-item:nth-child(even) {
+    border-right: none;
+    padding-right: 0;
+  }
+  .stat-item:last-child {
+    flex: 1 1 100%;
+    border-right: none;
+    border-bottom: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .hero-map {
+    right: auto;
+    left: 50%;
+    top: 44%;
+    transform: translate(-50%, -50%);
+    width: 146px;
+    opacity: 0.16;
+  }
+}
+
+@media (max-width: 680px) {
+  .container {
+    width: calc(100% - 24px);
+  }
+  .navbar-inner {
+    min-height: 54px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .navbar-brand {
+    font-size: 1.15rem;
+    gap: 6px;
+  }
+  .nav-logo {
+    height: 28px;
+  }
+  .navbar-actions {
+    gap: 6px;
+  }
+  .navbar-actions .btn {
+    padding: 5px 9px;
+    font-size: 0.82rem;
+  }
+  .hero-inner {
+    padding: 20px 0 8px;
+  }
+  .hero-logo {
+    width: clamp(190px, 60vw, 250px);
+  }
+  .hero-map {
+    width: 132px;
+    opacity: 0.15;
+  }
+  .hero-horizon {
+    margin-top: -2px;
+    gap: 8px;
+    padding: 0 10px;
+  }
+  .landmark-item {
+    height: 54px;
+  }
+  .admin-header-logo {
+    height: 28px;
+  }
+  .login-logo {
+    height: 42px;
+  }
+  .cards-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 4px 10px 6px 0;
+  }
+  .member-card:hover .blood-sticker[data-tooltip]::after,
+  .member-card:hover .blood-sticker[data-tooltip]::before {
+    display: none;
+  }
+  .form-grid,
+  .admin-filters-grid,
+  .bulk-grid,
+  .controls-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .admin-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stat-value {
+    font-size: 1.32rem;
+  }
+}
+
+/* =====================================================================
+   প্রিন্ট-ফ্রেন্ডলি CSS (পাবলিক পেজে লক, শুধু অ্যাডমিন প্যানেলে অনুমোদিত)
+   ===================================================================== */
+.print-lock-notice {
+  display: none;
+}
+
+@media print {
+  @page { margin: 12mm; }
+  body { background: #ffffff !important; color: #000000 !important; }
+  body.public-page > *:not(.print-lock-notice) {
+    display: none !important;
+  }
+  body.public-page .print-lock-notice {
+    display: block !important;
+    max-width: 520px;
+    margin: 40mm auto;
+    padding: 24px 28px;
+    border: 1.5px solid #102a43;
+    border-radius: 8px;
+    text-align: center;
+    font-family: var(--font-body);
+  }
+  body.public-page .print-lock-notice h2 {
+    margin: 0 0 8px;
+    font-family: var(--font-display);
+    color: #102a43;
+  }
+  body.public-page .print-lock-notice p {
+    margin: 0;
+    color: #334155;
+  }
+  body.admin-page .no-print,
+  body.admin-page .modal-backdrop,
+  body.admin-page .toast-container {
+    display: none !important;
+  }
+  body.admin-page .site-header {
+    background: #ffffff !important;
+    color: #102a43 !important;
+    border-bottom: 2px solid #102a43 !important;
+  }
+  body.admin-page .brand-text h1,
+  body.admin-page .brand-text .subtitle {
+    color: #102a43 !important;
+  }
+  body.admin-page .admin-header-logo {
+    filter: none !important;
+  }
+}
+
+/* =====================================================================
+   লোকাল প্রিভিউ ব্যানার টগল, সর্ট সিলেক্ট ও সেশন গ্রুপ হেডার বার
+   ===================================================================== */
+.notice-banner {
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.banner-text {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.preview-toggle-group {
+  display: inline-flex;
+  border: 1px solid #b6cde6;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+.preview-pill-btn {
+  border: none;
+  border-right: 1px solid #c6d8ec;
+  background: transparent;
+  color: var(--primary);
+  padding: 5px 11px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.preview-pill-btn:last-child {
+  border-right: none;
+}
+
+.preview-pill-btn:hover {
+  background: var(--accent-soft);
+}
+
+.preview-pill-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sort-select {
+  padding: 5px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--primary);
+  font-size: 0.86rem;
+  font-weight: 600;
+  min-height: 34px;
+  cursor: pointer;
+}
+
+.sort-select:focus {
+  outline: none;
+  border-color: var(--primary-2);
+}
+
+.session-group {
+  margin-bottom: 24px;
+}
+
+.session-group:last-child {
+  margin-bottom: 0;
+}
+
+.session-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--letterpress-shadow);
+}
+
+.session-group-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.35;
+}
+
+.session-group-count {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--accent-soft);
+  border: 1px solid #c6d8ec;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 680px) {
+  .toolbar-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .sort-select {
+    flex: 1 1 150px;
+  }
+}
+
+/* =====================================================================
+   v5 — থিম টগল বাটন ও উচ্চ-কনট্রাস্ট ডার্ক মোড প্যালেট
+   ===================================================================== */
+.btn-icon-only {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-sun { display: none; }
+html[data-theme="dark"] .icon-moon { display: none; }
+html[data-theme="dark"] .icon-sun { display: inline-block; }
+
+html[data-theme="dark"] {
+  --primary: #e8eef5;
+  --primary-2: #5b9be0;
+  --accent-soft: #17273b;
+  --bg: #0b1118;
+  --surface: #131b25;
+  --surface-alt: #18222f;
+  --deep: #070c12;
+  --ink: #e8eef5;
+  --ink-muted: #9aa9bc;
+  --border: #263445;
+  --border-strong: #364960;
+  --blood: #dc2626;
+  --blood-dark: #991b1b;
+  --blood-soft: #361519;
+  --blood-line: #6b2429;
+  --ok: #4ade80;
+  --ok-bg: #112a1d;
+  --ok-line: #1f5437;
+  --warn: #fbbf24;
+  --warn-bg: #2a2111;
+  --warn-line: #5b451a;
+  --letterpress-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 2px 8px rgba(0, 0, 0, 0.35);
+  --letterpress-hover: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 8px 22px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] body {
+  background: #0b1118;
+  background-image: radial-gradient(rgba(154, 169, 188, 0.045) 1px, transparent 0);
+  background-size: 24px 24px;
+  color: #e8eef5;
+}
+
+html[data-theme="dark"] .navbar {
+  background: rgba(11, 17, 24, 0.94);
+  border-bottom-color: #263445;
+}
+
+html[data-theme="dark"] .nav-logo,
+html[data-theme="dark"] .login-logo {
+  filter: brightness(0) invert(1);
+}
+
+html[data-theme="dark"] .hero-map {
+  opacity: 0.24;
+}
+
+@media (max-width: 1023px) {
+  html[data-theme="dark"] .hero-map {
+    opacity: 0.16;
+  }
+}
+
+html[data-theme="dark"] .hero,
+html[data-theme="dark"] .site-header {
+  background: linear-gradient(180deg, #070c12 0%, #0e1c2e 65%, #070c12 100%);
+  border-bottom-color: #263445;
+}
+
+html[data-theme="dark"] .hero-title {
+  color: #e8eef5;
+}
+
+html[data-theme="dark"] .hero-subtitle {
+  color: #b7c8dd;
+}
+
+html[data-theme="dark"] .stat-bar,
+html[data-theme="dark"] .site-footer {
+  background: #070c12;
+  border-color: #263445;
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .stat-value {
+  color: #e8eef5;
+}
+
+html[data-theme="dark"] .stat-value.is-blood-count {
+  color: #f87171;
+}
+
+html[data-theme="dark"] .btn-primary {
+  background: #1f4e84;
+  border-color: #2b64a6;
+  color: #e8eef5;
+}
+
+html[data-theme="dark"] .btn-primary:hover {
+  background: #2862a4;
+  border-color: #3a77bd;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .btn-soft {
+  background: #17273b;
+  border-color: #2b4464;
+  color: #e8eef5;
+}
+
+html[data-theme="dark"] .btn-soft:hover {
+  background: #1f344f;
+  border-color: #3a5c85;
+}
+
+html[data-theme="dark"] .btn-outline,
+html[data-theme="dark"] .btn {
+  background: #131b25;
+  border-color: #263445;
+  color: #e8eef5;
+}
+
+html[data-theme="dark"] .btn:hover,
+html[data-theme="dark"] .btn-outline:hover {
+  background: #18222f;
+  border-color: #1f4e84;
+}
+
+html[data-theme="dark"] .notice-banner {
+  background: #17273b;
+  border-color: #2b4464;
+  border-left-color: #5b9be0;
+  color: #e8eef5;
+}
+
+html[data-theme="dark"] .preview-toggle-group {
+  background: #0b1118;
+  border-color: #263445;
+}
+
+html[data-theme="dark"] .preview-pill-btn {
+  color: #cbd5e1;
+  border-right-color: #263445;
+}
+
+html[data-theme="dark"] .preview-pill-btn.active {
+  background: #1f4e84;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .member-card {
+  background: #131b25;
+  border-color: #263445;
+  border-top-color: #1f4e84;
+}
+
+html[data-theme="dark"] .card-head {
+  background: #18222f;
+  border-bottom-color: #263445;
+}
+
+html[data-theme="dark"] .member-name {
+  color: #e8eef5;
+}
+
+html[data-theme="dark"] .meta-box {
+  background: #18222f;
+  border-color: #263445;
+}
+
+html[data-theme="dark"] .meta-box-head {
+  color: #9aa9bc;
+}
+
+html[data-theme="dark"] .meta-box-value {
+  color: #e8eef5;
+}
+
+html[data-theme="dark"] .blood-sticker {
+  border-color: #131b25;
+}
+
+html[data-theme="dark"] .blood-sticker.is-pos,
+html[data-theme="dark"] .blood-tag.is-pos,
+html[data-theme="dark"] .blood-mini-btn.is-pos {
+  background: #361519;
+  color: #fca5a5;
+  border-color: #6b2429;
+  outline-color: #6b2429;
+}
+
+html[data-theme="dark"] .blood-sticker.is-neg,
+html[data-theme="dark"] .blood-tag.is-neg,
+html[data-theme="dark"] .blood-mini-btn.is-neg {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+  outline-color: #991b1b;
+}
+
+html[data-theme="dark"] .blood-all-btn.active,
+html[data-theme="dark"] .view-btn.active {
+  background: #1f4e84;
+  border-color: #1f4e84;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .search-input,
+html[data-theme="dark"] .filter-select,
+html[data-theme="dark"] .form-control,
+html[data-theme="dark"] .sort-select {
+  background: #0b1118;
+  border-color: #263445;
+  color: #e8eef5;
+}
+
+html[data-theme="dark"] .dir-table thead th {
+  background: #18222f;
+  color: #e8eef5;
+  border-bottom-color: #364960;
+}
+
+html[data-theme="dark"] .dir-table tbody tr:hover {
+  background: #17273b;
+}
+
+html[data-theme="dark"] .session-group-head {
+  background: #18222f;
+  border-color: #263445;
+  border-left-color: #1f4e84;
+}
+
+html[data-theme="dark"] .session-group-count {
+  background: #17273b;
+  border-color: #2b4464;
+  color: #e8eef5;
+}
+
+html[data-theme="dark"] .skeleton-card {
+  background: #131b25;
+  border-color: #263445;
+  border-top-color: #1f4e84;
+}
+
+html[data-theme="dark"] .sk-head,
+html[data-theme="dark"] .sk-box {
+  background: #18222f;
+  border-color: #263445;
+}
+
+html[data-theme="dark"] .sk-bar,
+html[data-theme="dark"] .sk-sticker {
+  background: #243347;
+  border-color: #131b25;
+}
+
+html[data-theme="dark"] .modal-dialog {
+  background: #131b25;
+  border-color: #263445;
+}
+
+html[data-theme="dark"] .modal-head {
+  background: #18222f;
+  border-bottom-color: #263445;
+}
+
+html[data-theme="dark"] .modal-note {
+  background: #17273b;
+  border-color: #2b4464;
+  color: #e8eef5;
+}
+
+html[data-theme="dark"] .modal-note.blood-caution {
+  background: #361519;
+  border-color: #6b2429;
+  border-left-color: #dc2626;
+  color: #fecaca;
+}
+
+html[data-theme="dark"] .login-shell {
+  background: #131b25;
+  border-color: #263445;
+  border-top-color: #1f4e84;
+}
+
+html[data-theme="dark"] .mini-btn {
+  background: #18222f;
+  border-color: #263445;
+  color: #e8eef5;
+}
+
+html[data-theme="dark"] .blood-sticker[data-tooltip]::after {
+  background: #070c12;
+  border: 1px solid #263445;
+}
+
+html[data-theme="dark"] .blood-sticker[data-tooltip]::before {
+  border-top-color: #263445;
+}
+
+/* =====================================================================
+   v6 — ক্লিন সেন্টারড ন্যাভবার, নরসুন্দা নদীর ঢেউ, গল্পসমৃদ্ধ ইন্ট্রো,
+   টিন্টেড .meta-box, ইউটিলিটি বার, about.html ও committee.html
+   ===================================================================== */
+
+/* ১. একদম ক্লিন স্টিকি ন্যাভবার (মাঝখানে logo.svg, ডানে শুধু থিম টগল) */
+.navbar-minimal {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+}
+
+.navbar-spacer {
+  min-width: 34px;
+}
+
+.navbar-brand-center {
+  justify-self: center;
+}
+
+.navbar-actions-right {
+  justify-self: end;
+  flex-wrap: nowrap;
+}
+
+.navbar-minimal .nav-logo {
+  height: 34px;
+}
+
+/* ২. স্পষ্ট সাদা ল্যান্ডমার্ক ও অ্যানিমেটেড নরসুন্দা নদীর ঢেউ */
+.hero {
+  position: relative;
+  padding-bottom: 0;
+}
+
+.hero-inner {
+  padding: 28px 0 6px;
+}
+
+.hero-map {
+  opacity: 0.28;
+}
+
+.hero-horizon {
+  margin-top: -10px;
+  padding: 4px clamp(12px, 5vw, 72px) 22px;
+  border-bottom: none;
+  z-index: 2;
+}
+
+.landmark-item {
+  height: clamp(62px, 8.2vw, 102px);
+  opacity: 0.34;
+  margin-bottom: 0;
+}
+
+.hero-wave-wrap {
+  position: relative;
+  width: 100%;
+  height: 44px;
+  margin-top: -26px;
+  overflow: hidden;
+  z-index: 3;
+  pointer-events: none;
+  line-height: 0;
+}
+
+.hero-wave {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 200%;
+  height: 100%;
+  display: block;
+}
+
+.hero-wave path {
+  fill: rgba(255, 255, 255, 0.14);
+}
+
+.hero-wave .wave-crest {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.34);
+  stroke-width: 1.5;
+}
+
+.hero-wave .wave-crest-mid {
+  stroke: rgba(255, 255, 255, 0.26);
+  stroke-width: 1.25;
+}
+
+.hero-wave.wave-back {
+  animation: norsundaFlow 24s linear infinite;
+}
+
+.hero-wave.wave-mid {
+  animation: norsundaFlowReverse 18s linear infinite;
+}
+
+.hero-wave.wave-mid path {
+  fill: rgba(219, 232, 246, 0.16);
+}
+
+.hero-wave.wave-front {
+  animation: norsundaFlow 30s linear infinite;
+}
+
+.hero-wave.wave-front path {
+  fill: var(--surface);
+}
+
+@keyframes norsundaFlow {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes norsundaFlowReverse {
+  0%   { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-wave {
+    animation: none !important;
+    width: 100%;
+  }
+}
+
+html[data-theme="dark"] .hero-wave.wave-front path {
+  fill: #070c12;
+}
+
+html[data-theme="dark"] .hero-wave path {
+  fill: rgba(147, 197, 253, 0.08);
+}
+
+html[data-theme="dark"] .hero-wave.wave-mid path {
+  fill: rgba(91, 155, 224, 0.12);
+}
+
+html[data-theme="dark"] .hero-wave .wave-crest {
+  stroke: rgba(232, 238, 245, 0.28);
+}
+
+html[data-theme="dark"] .landmark-item {
+  opacity: 0.34;
+}
+
+html[data-theme="dark"] .hero-map {
+  opacity: 0.26;
+}
+
+/* ৩. গল্পসমৃদ্ধ ওয়েলকাম / ইন্ট্রো সেকশন ("চন্দ্রাবতীর কথা") */
+.story-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--primary);
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 4vw, 38px);
+  margin-bottom: 34px;
+  box-shadow: var(--letterpress-shadow);
+}
+
+.story-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(22px, 4vw, 42px);
+  align-items: center;
+}
+
+.story-kicker,
+.subpage-kicker {
+  margin: 0 0 6px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--primary-2);
+  letter-spacing: normal;
+}
+
+.hero-subpage .subpage-kicker {
+  color: #bcd6f5;
+}
+
+.story-title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3vw, 2.25rem);
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.35;
+}
+
+.story-lead {
+  margin: 0 0 12px;
+  font-size: 1.07rem;
+  line-height: 1.66;
+  color: var(--ink);
+}
+
+.story-body {
+  margin: 0 0 20px;
+  font-size: 0.98rem;
+  line-height: 1.68;
+  color: var(--ink-muted);
+}
+
+.story-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.pillar-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.pillar-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.pillar-card.pillar-bridge {
+  background: #f0f5fb;
+  border-color: #d0deee;
+}
+
+.pillar-card.pillar-blood {
+  background: #fcf3f2;
+  border-color: #ecc9c6;
+}
+
+.pillar-card.pillar-archive {
+  background: #eef7f5;
+  border-color: #c9e1dc;
+}
+
+.pillar-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--primary-2);
+}
+
+.pillar-blood .pillar-icon {
+  color: var(--blood);
+  border-color: #eab8b3;
+}
+
+.pillar-archive .pillar-icon {
+  color: #1f6a60;
+  border-color: #b7dbd4;
+}
+
+.pillar-card h3 {
+  margin: 0 0 3px;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.pillar-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.54;
+  color: var(--ink-muted);
+}
+
+/* ৪. ডিরেক্টরি সেকশন হেডিং */
+.directory-section {
+  scroll-margin-top: 72px;
+}
+
+.section-head-line {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border);
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.38rem, 2.4vw, 1.7rem);
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.38;
+}
+
+.section-sub {
+  margin: 3px 0 0;
+  font-size: 0.93rem;
+  color: var(--ink-muted);
+}
+
+/* ৫. কার্ডের ৩টি .meta-box-এ হালকা মার্জিত কালার টিন্ট (বিভাগ/সেশন/হল) */
+.meta-box.meta-box--dept {
+  background: #f0f5fb;
+  border-color: #d0deee;
+}
+
+.meta-box.meta-box--dept .meta-icon-wrap {
+  color: #1d4e89;
+}
+
+.meta-box.meta-box--session {
+  background: #faf6ee;
+  border-color: #e8dcc6;
+}
+
+.meta-box.meta-box--session .meta-icon-wrap {
+  color: #8a5a14;
+}
+
+.meta-box.meta-box--hall {
+  background: #eef7f5;
+  border-color: #c9e1dc;
+}
+
+.meta-box.meta-box--hall .meta-icon-wrap {
+  color: #1f6a60;
+}
+
+html[data-theme="dark"] .meta-box.meta-box--dept {
+  background: #162333;
+  border-color: #283e59;
+}
+
+html[data-theme="dark"] .meta-box.meta-box--dept .meta-icon-wrap {
+  color: #7cb3f0;
+}
+
+html[data-theme="dark"] .meta-box.meta-box--session {
+  background: #252016;
+  border-color: #4a3d24;
+}
+
+html[data-theme="dark"] .meta-box.meta-box--session .meta-icon-wrap {
+  color: #e9be72;
+}
+
+html[data-theme="dark"] .meta-box.meta-box--hall {
+  background: #122624;
+  border-color: #244a45;
+}
+
+html[data-theme="dark"] .meta-box.meta-box--hall .meta-icon-wrap {
+  color: #6cc7ba;
+}
+
+/* ৬. ডিরেক্টরির ঠিক নিচে ইউটিলিটি বার (ব্লাড ম্যাচিং চার্ট ও তথ্য যুক্ত করুন) */
+.utility-bar {
+  margin-top: 28px;
+  padding: 18px 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  box-shadow: var(--letterpress-shadow);
+}
+
+.utility-bar-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 260px;
+}
+
+.utility-bar-copy strong {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--primary);
+}
+
+.utility-bar-copy span {
+  font-size: 0.91rem;
+  color: var(--ink-muted);
+}
+
+.utility-bar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+/* ৭. ফুটার নেভিগেশন ও ক্রেডিট */
+.footer-credit {
+  font-size: 0.94rem;
+  color: var(--ink);
+}
+
+.footer-credit strong {
+  color: var(--primary);
+}
+
+.footer-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.footer-copyright {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+/* ৮. সাবপেজ (about.html & committee.html) */
+.hero-subpage .hero-inner {
+  padding: 28px 0 38px;
+}
+
+.subpage-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.6vw, 2.5rem);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.3;
+}
+
+.subpage-main {
+  padding: 24px 0 56px;
+}
+
+.subpage-breadcrumb {
+  margin-bottom: 16px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.editorial-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--primary);
+  border-radius: var(--radius-lg);
+  padding: clamp(22px, 3.5vw, 32px);
+  margin-bottom: 26px;
+  box-shadow: var(--letterpress-shadow);
+}
+
+.editorial-card h2,
+.editorial-card h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  color: var(--primary);
+}
+
+.editorial-card p {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.editorial-card p:last-child {
+  margin-bottom: 0;
+}
+
+.editorial-section {
+  margin-bottom: 28px;
+}
+
+.editorial-section > .section-title {
+  margin-bottom: 14px;
+}
+
+.info-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.info-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  box-shadow: var(--letterpress-shadow);
+}
+
+.info-card h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  color: var(--primary);
+}
+
+.info-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.activity-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.activity-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  box-shadow: var(--letterpress-shadow);
+}
+
+.activity-num {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--primary-2);
+  background: var(--accent-soft);
+  border: 1px solid #c6d8ec;
+  border-radius: var(--radius-sm);
+  min-width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.activity-item h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  color: var(--primary);
+}
+
+.activity-item p {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.56;
+  color: var(--ink-muted);
+}
+
+.cta-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.cta-strip p {
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+/* কমিটি প্লেসহোল্ডার কার্ড */
+.committee-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.committee-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.committee-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.committee-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--primary-2);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  box-shadow: var(--letterpress-shadow);
+}
+
+.committee-card.is-lead {
+  border-top: 4px solid var(--primary);
+  background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+}
+
+.committee-role-badge {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--accent-soft);
+  color: var(--primary);
+  border: 1px solid #c6d8ec;
+}
+
+.committee-role-badge.is-subtle {
+  background: var(--bg);
+  border-color: var(--border-strong);
+  color: var(--ink-muted);
+}
+
+.committee-card h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 1.16rem;
+  color: var(--primary);
+}
+
+.committee-meta {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+/* ডার্ক মোড সমন্বয় (ইন্ট্রো, পিলার, সাবপেজ ও কমিটি) */
+html[data-theme="dark"] .story-section,
+html[data-theme="dark"] .editorial-card,
+html[data-theme="dark"] .info-card,
+html[data-theme="dark"] .activity-item,
+html[data-theme="dark"] .committee-card,
+html[data-theme="dark"] .utility-bar {
+  background: #131b25;
+  border-color: #263445;
+}
+
+html[data-theme="dark"] .story-section,
+html[data-theme="dark"] .editorial-card,
+html[data-theme="dark"] .utility-bar {
+  border-top-color: #1f4e84;
+  border-left-color: #1f4e84;
+}
+
+html[data-theme="dark"] .committee-card.is-lead {
+  background: linear-gradient(180deg, #17273b 0%, #131b25 100%);
+  border-top-color: #5b9be0;
+}
+
+html[data-theme="dark"] .pillar-card.pillar-bridge {
+  background: #162333;
+  border-color: #283e59;
+}
+
+html[data-theme="dark"] .pillar-card.pillar-blood {
+  background: #2b1719;
+  border-color: #5c272b;
+}
+
+html[data-theme="dark"] .pillar-card.pillar-archive {
+  background: #122624;
+  border-color: #244a45;
+}
+
+html[data-theme="dark"] .pillar-icon {
+  background: #0b1118;
+  border-color: #263445;
+  color: #7cb3f0;
+}
+
+html[data-theme="dark"] .pillar-blood .pillar-icon {
+  color: #f87171;
+  border-color: #6b2429;
+}
+
+html[data-theme="dark"] .pillar-archive .pillar-icon {
+  color: #6cc7ba;
+  border-color: #244a45;
+}
+
+html[data-theme="dark"] .activity-num {
+  background: #17273b;
+  border-color: #2b4464;
+  color: #7cb3f0;
+}
+
+html[data-theme="dark"] .committee-role-badge {
+  background: #17273b;
+  border-color: #2b4464;
+  color: #e8eef5;
+}
+
+html[data-theme="dark"] .footer-nav a {
+  color: #e8eef5;
+}
+
+/* রেসপনসিভ */
+@media (max-width: 960px) {
+  .story-intro-grid,
+  .info-grid-3,
+  .activity-list,
+  .committee-grid-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .committee-grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .navbar-minimal .nav-logo {
+    height: 29px;
+  }
+  .hero-horizon {
+    padding: 4px 10px 18px;
+  }
+  .hero-wave-wrap {
+    height: 30px;
+    margin-top: -18px;
+  }
+  .landmark-item {
+    height: 54px;
+  }
+  .story-section {
+    padding: 20px 16px;
+    margin-bottom: 24px;
+  }
+  .utility-bar {
+    padding: 15px 14px;
+  }
+  .utility-bar-actions {
+    width: 100%;
+  }
+  .utility-bar-actions .btn {
+    flex: 1 1 auto;
+  }
+  .footer-nav {
+    gap: 12px;
+  }
+}

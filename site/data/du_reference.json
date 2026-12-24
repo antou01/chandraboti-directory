@@ -1,0 +1,1454 @@
+{
+  "meta": {
+    "source": "University of Dhaka Official Reference (v5 English-pronunciation Bengali primary; old names/English/shortcodes in aliases only; zero personal data)",
+    "counts": {
+      "residential_halls": 20,
+      "hostels": 3,
+      "faculties": 10,
+      "departments": 84,
+      "institutes": 13
+    }
+  },
+  "halls": [
+    {
+      "type": "hall",
+      "bn": "সলিমুল্লাহ মুসলিম হল",
+      "en": "Salimullah Muslim Hall",
+      "short": [],
+      "aliases": [
+        "SM",
+        "SMH",
+        "Salimullah Hall",
+        "সলিমুল্লাহ হল"
+      ]
+    },
+    {
+      "type": "hall",
+      "bn": "জগন্নাথ হল",
+      "en": "Jagannath Hall",
+      "short": [],
+      "aliases": [
+        "JN",
+        "JH",
+        "Jagonnath Hall"
+      ]
+    },
+    {
+      "type": "hall",
+      "bn": "ড. মুহম্মদ শহীদুল্লাহ হল",
+      "en": "Dr. Muhammad Shahidullah Hall",
+      "short": [],
+      "aliases": [
+        "SH",
+        "MSH",
+        "DMSH",
+        "Shahidullah hall",
+        "শহীদুল্লাহ হল",
+        "ডঃ মুহাম্মদ শহীদুল্লাহ হল",
+        "Dr Mohammad Shahidull",
+        "Dr. Muhammad Shahidul"
+      ]
+    },
+    {
+      "type": "hall",
+      "bn": "ফজলুল হক মুসলিম হল",
+      "en": "Fazlul Haque Muslim Hall",
+      "short": [],
+      "aliases": [
+        "FH",
+        "FHMH",
+        "Fazlul Huq Muslim Hall",
+        "FH Hall",
+        "ফজলুল হক হল",
+        "Fazlul Haque Muslim Hal"
+      ]
+    },
+    {
+      "type": "hall",
+      "bn": "রোকেয়া হল",
+      "en": "Rokeya Hall",
+      "short": [],
+      "aliases": [
+        "RH",
+        "Ruqayya Hall",
+        "Ruqaiyya hall",
+        "Roquyya",
+        "Ruqayyah Hall",
+        "Rokeya hall",
+        "রোকাইয়া হল"
+      ]
+    },
+    {
+      "type": "hall",
+      "bn": "শহীদ সার্জেন্ট জহুরুল হক হল",
+      "en": "Shaheed Sergeant Zahurul Haq Hall",
+      "short": [],
+      "aliases": [
+        "ZH",
+        "SSZHH",
+        "Zahurul Haq Hall",
+        "জহুরুল হক হল",
+        "শ.সা.জহুরুল হক হল",
+        "সার্জেন্ট জহুরুল হক হল"
+      ]
+    },
+    {
+      "type": "hall",
+      "bn": "মাস্টারদা সূর্যসেন হল",
+      "en": "Masterda Surya Sen Hall",
+      "short": [],
+      "aliases": [
+        "SS",
+        "SS Hall",
+        "MSH",
+        "Surya Sen Hall",
+        "Surjasen hall",
+        "Surja Sen hall",
+        "সূর্যসেন হল",
+        "সূর্য সেন হল"
+      ]
+    },
+    {
+      "type": "hall",
+      "bn": "হাজী মুহম্মদ মুহসীন হল",
+      "en": "Haji Muhammad Mohsin Hall",
+      "short": [],
+      "aliases": [
+        "MM",
+        "HMMH",
+        "Mohsin Hall",
+        "মুহসীন হল",
+        "হাজী মুহাম্মাদ মুহসীন হল",
+        "মুহসিন হল"
+      ]
+    },
+    {
+      "type": "hall",
+      "bn": "শামসুন নাহার হল",
+      "en": "Shamsun Nahar Hall",
+      "short": [],
+      "aliases": [
+        "SN",
+        "SNH",
+        "Shamsunnahar Hall",
+        "Shamshunnahar",
+        "Shamsun nahar",
+        "Shamsun nahar hall",
+        "শামসুন্নাহার হল"
+      ]
+    },
+    {
+      "type": "hall",
+      "bn": "কবি জসীম উদ্‌দীন হল",
+      "en": "Kabi Jasim Uddin Hall",
+      "short": [],
+      "aliases": [
+        "কবি জসীমউদ্‌দীন হল",
+        "কবি জসীমউদ্দীন হল",
+        "কবি জসীমউদ্দিন হল",
+        "কবি জসীম উদ্ দীন হল",
+        "Kabi Jasimuddin Hall",
+        "Kabi Jashimuddin Hall",
+        "KJH",
+        "KGH",
+        "JU",
+        "JO",
+        "JUH",
+        "Jasimuddin Hall"
+      ]
+    },
+    {
+      "type": "hall",
+      "bn": "স্যার এ. এফ. রহমান হল",
+      "en": "Sir A.F. Rahman Hall",
+      "short": [],
+      "aliases": [
+        "FR",
+        "AFRH",
+        "A.F.R",
+        "Sir A F Rahman Hall",
+        "A.F. Rahman Hall",
+        "এ এফ রহমান হল"
+      ]
+    },
+    {
+      "type": "hall",
+      "bn": "শেখ মুজিবুর রহমান হল",
+      "en": "Sheikh Mujibur Rahman Hall",
+      "short": [],
+      "aliases": [
+        "BB",
+        "BSMRH",
+        "SMRH",
+        "Bangabandhu Sheikh Mujibur Rahman Hall",
+        "বঙ্গবন্ধু শেখ মুজিবুর রহমান হল",
+        "Sheikh Mujib hall",
+        "Mujib Hall",
+        "মুজিব হল",
+        "Shaheed Osman Hadi Hall"
+      ]
+    },
+    {
+      "type": "hall",
+      "bn": "মুক্তিযোদ্ধা জিয়াউর রহমান হল",
+      "en": "Muktijoddha Ziaur Rahman Hall",
+      "short": [],
+      "aliases": [
+        "Zia",
+        "ZR",
+        "ZRH",
+        "MZRH",
+        "Ziaur Rahman Hall",
+        "জিয়া হল",
+        "জিয়াউর রহমান হল"
+      ]
+    },
+    {
+      "type": "hall",
+      "bn": "বাংলাদেশ-কুয়েত মৈত্রী হল",
+      "en": "Bangladesh-Kuwait Maitree Hall",
+      "short": [],
+      "aliases": [
+        "KM",
+        "BKMH",
+        "Kuwait Maitree Hall",
+        "বাংলাদেশ কুয়েত মৈত্রী হল",
+        "বাংলাদেশ কুয়েত-মৈত্রী হল",
+        "Kuwet Moitri"
+      ]
+    },
+    {
+      "type": "hall",
+      "bn": "স্যার পি. জে. হার্টগ ইন্টারন্যাশনাল হল",
+      "en": "Sir P.J. Hartog International Hall",
+      "short": [],
+      "aliases": [
+        "IH",
+        "PJHIH",
+        "International Hall",
+        "ইন্টারন্যাশনাল হল",
+        "হার্টগ হল"
+      ]
+    },
+    {
+      "type": "hall",
+      "bn": "বঙ্গমাতা শেখ ফজিলাতুন্নেছা মুজিব হল",
+      "en": "Bangamata Sheikh Fazilatunnesa Mujib Hall",
+      "short": [],
+      "aliases": [
+        "FM",
+        "BSFM",
+        "BSFMH",
+        "Fazilatunnesa Mujib Hall",
+        "Fazilatunnesa Mujib",
+        "Bangamata",
+        "Bongomata",
+        "ফজিলাতুন্নেছা মুজিব হল",
+        "বঙ্গমাতা হল",
+        "বঙ্গমাতা শেখ ফজিলাতুন্নেছা মু",
+        "Bangamata Sheikh Fazila",
+        "Captain Sitara Parvin Hall"
+      ]
+    },
+    {
+      "type": "hall",
+      "bn": "অমর একুশে হল",
+      "en": "Amar Ekushey Hall",
+      "short": [],
+      "aliases": [
+        "AE",
+        "AEH",
+        "Amor Ekushe",
+        "Amor ekushe",
+        "Amar ekushe",
+        "অমর একুশে",
+        "একুশে হল"
+      ]
+    },
+    {
+      "type": "hall",
+      "bn": "কবি সুফিয়া কামাল হল",
+      "en": "Kabi Sufia Kamal Hall",
+      "short": [],
+      "aliases": [
+        "SK",
+        "KSKH",
+        "Sufia Kamal Hall",
+        "Kobi Sufia kamal Hall",
+        "Kabi sufia kamal hall",
+        "Kabi Sufia Kamal hall",
+        "সুফিয়া কামাল হল",
+        "কবি সুফিয়া কামাল"
+      ]
+    },
+    {
+      "type": "hall",
+      "bn": "বিজয় একাত্তর হল",
+      "en": "Bijoy Ekattor Hall",
+      "short": [],
+      "aliases": [
+        "BE",
+        "BEH",
+        "Bijoy 71",
+        "Bijoy Ekattor",
+        "বিজয় একাত্তর"
+      ]
+    },
+    {
+      "type": "hall",
+      "bn": "নবাব ফয়জুন্নেছা চৌধুরানী ছাত্রীনিবাস",
+      "en": "Nawab Faizunnesa Chowdhurani Chhatrinibash",
+      "short": [],
+      "aliases": [
+        "NFCC",
+        "Nabab Foyzunnessa Chowdhurani Chhatrinibash",
+        "Nawab Faizunnesa"
+      ]
+    },
+    {
+      "type": "hostel",
+      "bn": "আইবিএ হোস্টেল",
+      "en": "IBA Hostel",
+      "short": [],
+      "aliases": [
+        "IBAH"
+      ]
+    },
+    {
+      "type": "hostel",
+      "bn": "ড. কুদরাত-এ-খুদা হোস্টেল",
+      "en": "Dr. Qudrat-E-Khuda Hostel",
+      "short": [],
+      "aliases": [
+        "QEKH",
+        "Qudrat-E-Khuda Hostel",
+        "কুদরাত এ খুদা হোস্টেল"
+      ]
+    },
+    {
+      "type": "hostel",
+      "bn": "শহীদ অ্যাথলেট সুলতানা কামাল হোস্টেল",
+      "en": "Shahid Athlet Sultana Kamal Hostel",
+      "short": [],
+      "aliases": [
+        "SASKH",
+        "Sultana Kamal Hostel",
+        "সুলতানা কামাল হোস্টেল"
+      ]
+    }
+  ],
+  "departments": [
+    {
+      "faculty": "Faculty of Arts",
+      "bn": "বাংলা",
+      "en": "Bangla",
+      "short": [
+        "BN"
+      ],
+      "aliases": [
+        "BAN",
+        "BL",
+        "Bengali",
+        "Department of Bengali"
+      ]
+    },
+    {
+      "faculty": "Faculty of Arts",
+      "bn": "ইংলিশ",
+      "en": "English",
+      "short": [
+        "ENG"
+      ],
+      "aliases": [
+        "ইংরেজি"
+      ]
+    },
+    {
+      "faculty": "Faculty of Arts",
+      "bn": "অ্যারাবিক",
+      "en": "Arabic",
+      "short": [
+        "AR"
+      ],
+      "aliases": [
+        "ARB",
+        "আরবি"
+      ]
+    },
+    {
+      "faculty": "Faculty of Arts",
+      "bn": "পার্সিয়ান ল্যাঙ্গুয়েজ অ্যান্ড লিটারেচার",
+      "en": "Persian Language and Literature",
+      "short": [
+        "PLL"
+      ],
+      "aliases": [
+        "FARSI",
+        "Farsi",
+        "Persian Language",
+        "ফারসি ভাষা এবং সাহিত্য",
+        "ফারসি ভাষা ও সাহিত্য",
+        "ফারসি"
+      ]
+    },
+    {
+      "faculty": "Faculty of Arts",
+      "bn": "উর্দু",
+      "en": "Urdu",
+      "short": [
+        "Urdu"
+      ],
+      "aliases": [
+        "URD"
+      ]
+    },
+    {
+      "faculty": "Faculty of Arts",
+      "bn": "সংস্কৃত",
+      "en": "Sanskrit",
+      "short": [
+        "SKS"
+      ],
+      "aliases": []
+    },
+    {
+      "faculty": "Faculty of Arts",
+      "bn": "পালি অ্যান্ড বুদ্ধিস্ট স্টাডিজ",
+      "en": "Pali and Buddhist Studies",
+      "short": [
+        "PBS"
+      ],
+      "aliases": [
+        "Pali",
+        "PAli",
+        "Pali & Buddhist Studies",
+        "পালি ও বৌদ্ধ অধ্যয়ন"
+      ]
+    },
+    {
+      "faculty": "Faculty of Arts",
+      "bn": "হিস্ট্রি",
+      "en": "History",
+      "short": [
+        "HIST"
+      ],
+      "aliases": [
+        "HIS",
+        "ইতিহাস"
+      ]
+    },
+    {
+      "faculty": "Faculty of Arts",
+      "bn": "ফিলোসফি",
+      "en": "Philosophy",
+      "short": [
+        "PHIL"
+      ],
+      "aliases": [
+        "দর্শন"
+      ]
+    },
+    {
+      "faculty": "Faculty of Arts",
+      "bn": "ইসলামিক স্টাডিজ",
+      "en": "Islamic Studies",
+      "short": [
+        "IS"
+      ],
+      "aliases": [
+        "Islamic studies",
+        "ইসলামী শিক্ষা"
+      ]
+    },
+    {
+      "faculty": "Faculty of Arts",
+      "bn": "ইসলামিক হিস্ট্রি অ্যান্ড কালচার",
+      "en": "Islamic History and Culture",
+      "short": [
+        "IHC"
+      ],
+      "aliases": [
+        "Islamic History & Culture",
+        "ইসলামের ইতিহাস ও সংস্কৃতি"
+      ]
+    },
+    {
+      "faculty": "Faculty of Arts",
+      "bn": "ইনফরমেশন সায়েন্স অ্যান্ড লাইব্রেরি ম্যানেজমেন্ট",
+      "en": "Information Science and Library Management",
+      "short": [
+        "ISLM"
+      ],
+      "aliases": [
+        "ISML",
+        "Information Science & Library Mgmnt.",
+        "তথ্যবিজ্ঞান ও গ্রন্থাগার ব্যবস্থাপনা"
+      ]
+    },
+    {
+      "faculty": "Faculty of Arts",
+      "bn": "থিয়েটার অ্যান্ড পারফরম্যান্স স্টাডিজ",
+      "en": "Theatre and Performance Studies",
+      "short": [
+        "TPS"
+      ],
+      "aliases": [
+        "Theatre & Performance",
+        "থিয়েটার এন্ড পারফরমেন্স স্টাডি",
+        "নাট্যকলা"
+      ]
+    },
+    {
+      "faculty": "Faculty of Arts",
+      "bn": "লিঙ্গুইস্টিকস",
+      "en": "Linguistics",
+      "short": [
+        "LING"
+      ],
+      "aliases": [
+        "ভাষাবিজ্ঞান"
+      ]
+    },
+    {
+      "faculty": "Faculty of Arts",
+      "bn": "মিউজিক",
+      "en": "Music",
+      "short": [
+        "MUS"
+      ],
+      "aliases": [
+        "সংগীত",
+        "সঙ্গীত"
+      ]
+    },
+    {
+      "faculty": "Faculty of Arts",
+      "bn": "ওয়ার্ল্ড রিলিজিয়নস অ্যান্ড কালচার",
+      "en": "World Religions and Culture",
+      "short": [
+        "WRC"
+      ],
+      "aliases": [
+        "World Religion & Culture",
+        "World Religions and Cultu",
+        "বিশ্বধর্ম ও সংস্কৃতি"
+      ]
+    },
+    {
+      "faculty": "Faculty of Arts",
+      "bn": "ড্যান্স",
+      "en": "Dance",
+      "short": [
+        "DANCE"
+      ],
+      "aliases": [
+        "DAN",
+        "নৃত্যকলা"
+      ]
+    },
+    {
+      "faculty": "Faculty of Social Sciences",
+      "bn": "ইকোনমিক্স",
+      "en": "Economics",
+      "short": [
+        "ECON"
+      ],
+      "aliases": [
+        "economics",
+        "অর্থনীতি"
+      ]
+    },
+    {
+      "faculty": "Faculty of Social Sciences",
+      "bn": "পলিটিক্যাল সায়েন্স",
+      "en": "Political Science",
+      "short": [
+        "PS-POL"
+      ],
+      "aliases": [
+        "Political science",
+        "রাষ্ট্রবিজ্ঞান"
+      ]
+    },
+    {
+      "faculty": "Faculty of Social Sciences",
+      "bn": "ইন্টারন্যাশনাল রিলেশনস",
+      "en": "International Relations",
+      "short": [
+        "IR"
+      ],
+      "aliases": [
+        "আন্তর্জাতিক সম্পর্ক"
+      ]
+    },
+    {
+      "faculty": "Faculty of Social Sciences",
+      "bn": "সোসিওলজি",
+      "en": "Sociology",
+      "short": [
+        "SOC"
+      ],
+      "aliases": [
+        "সমাজবিজ্ঞান"
+      ]
+    },
+    {
+      "faculty": "Faculty of Social Sciences",
+      "bn": "ম্যাস কমিউনিকেশন অ্যান্ড জার্নালিজম",
+      "en": "Mass Communication and Journalism",
+      "short": [
+        "MCJ"
+      ],
+      "aliases": [
+        "Journalism",
+        "গণযোগাযোগ ও সাংবাদিকতা"
+      ]
+    },
+    {
+      "faculty": "Faculty of Social Sciences",
+      "bn": "পাবলিক অ্যাডমিনিস্ট্রেশন",
+      "en": "Public Administration",
+      "short": [
+        "PA"
+      ],
+      "aliases": [
+        "Department of Public Ad",
+        "Public Ad",
+        "লোক প্রশাসন"
+      ]
+    },
+    {
+      "faculty": "Faculty of Social Sciences",
+      "bn": "অ্যানথ্রপোলজি",
+      "en": "Anthropology",
+      "short": [
+        "ANTH"
+      ],
+      "aliases": [
+        "নৃবিজ্ঞান"
+      ]
+    },
+    {
+      "faculty": "Faculty of Social Sciences",
+      "bn": "পপুলেশন সায়েন্সেস",
+      "en": "Population Sciences",
+      "short": [
+        "PS"
+      ],
+      "aliases": [
+        "POPSCI",
+        "জনসংখ্যা বিজ্ঞান"
+      ]
+    },
+    {
+      "faculty": "Faculty of Social Sciences",
+      "bn": "পিস অ্যান্ড কনফ্লিক্ট স্টাডিজ",
+      "en": "Peace and Conflict Studies",
+      "short": [
+        "PCS"
+      ],
+      "aliases": [
+        "শান্তি ও সংঘর্ষ অধ্যয়ন"
+      ]
+    },
+    {
+      "faculty": "Faculty of Social Sciences",
+      "bn": "উইমেন অ্যান্ড জেন্ডার স্টাডিজ",
+      "en": "Women and Gender Studies",
+      "short": [
+        "WGS"
+      ],
+      "aliases": [
+        "Women & Gender Studies"
+      ]
+    },
+    {
+      "faculty": "Faculty of Social Sciences",
+      "bn": "ডেভেলপমেন্ট স্টাডিজ",
+      "en": "Development Studies",
+      "short": [
+        "DS"
+      ],
+      "aliases": [
+        "উন্নয়ন অধ্যয়ন"
+      ]
+    },
+    {
+      "faculty": "Faculty of Social Sciences",
+      "bn": "টেলিভিশন, ফিল্ম অ্যান্ড ফটোগ্রাফি",
+      "en": "Television, Film and Photography",
+      "short": [
+        "TFP"
+      ],
+      "aliases": []
+    },
+    {
+      "faculty": "Faculty of Social Sciences",
+      "bn": "ক্রিমিনোলজি",
+      "en": "Criminology",
+      "short": [
+        "CRIM"
+      ],
+      "aliases": [
+        "অপরাধবিজ্ঞান"
+      ]
+    },
+    {
+      "faculty": "Faculty of Social Sciences",
+      "bn": "কমিউনিকেশন ডিসঅর্ডার্স",
+      "en": "Communication Disorders",
+      "short": [
+        "CD"
+      ],
+      "aliases": [
+        "Communicatio n Disorder",
+        "Communication Disorder",
+        "কমিউনিকেশন ডিজঅর্ডারস"
+      ]
+    },
+    {
+      "faculty": "Faculty of Social Sciences",
+      "bn": "প্রিন্টিং অ্যান্ড পাবলিকেশন স্টাডিজ",
+      "en": "Printing and Publication Studies",
+      "short": [
+        "PPS"
+      ],
+      "aliases": []
+    },
+    {
+      "faculty": "Faculty of Social Sciences",
+      "bn": "জাপানিজ স্টাডিজ",
+      "en": "Japanese Studies",
+      "short": [
+        "JS"
+      ],
+      "aliases": []
+    },
+    {
+      "faculty": "Faculty of Science",
+      "bn": "ফিজিক্স",
+      "en": "Physics",
+      "short": [
+        "PHY"
+      ],
+      "aliases": [
+        "পদার্থবিজ্ঞান"
+      ]
+    },
+    {
+      "faculty": "Faculty of Science",
+      "bn": "ম্যাথমেটিক্স",
+      "en": "Mathematics",
+      "short": [
+        "MATH"
+      ],
+      "aliases": [
+        "গণিত"
+      ]
+    },
+    {
+      "faculty": "Faculty of Science",
+      "bn": "কেমিস্ট্রি",
+      "en": "Chemistry",
+      "short": [
+        "CHEM"
+      ],
+      "aliases": [
+        "রসায়ন"
+      ]
+    },
+    {
+      "faculty": "Faculty of Science",
+      "bn": "স্ট্যাটিস্টিক্স",
+      "en": "Statistics",
+      "short": [
+        "STAT"
+      ],
+      "aliases": [
+        "পরিসংখ্যান"
+      ]
+    },
+    {
+      "faculty": "Faculty of Science",
+      "bn": "থিওরেটিক্যাল ফিজিক্স",
+      "en": "Theoretical Physics",
+      "short": [
+        "TP"
+      ],
+      "aliases": [
+        "তাত্ত্বিক পদার্থবিজ্ঞান"
+      ]
+    },
+    {
+      "faculty": "Faculty of Science",
+      "bn": "বায়োমেডিকেল ফিজিক্স অ্যান্ড টেকনোলজি",
+      "en": "Biomedical Physics and Technology",
+      "short": [
+        "BMPT"
+      ],
+      "aliases": []
+    },
+    {
+      "faculty": "Faculty of Science",
+      "bn": "অ্যাপ্লায়েড ম্যাথমেটিক্স",
+      "en": "Applied Mathematics",
+      "short": [
+        "AMATH"
+      ],
+      "aliases": [
+        "ফলিত গনিত",
+        "ফলিত গণিত"
+      ]
+    },
+    {
+      "faculty": "Faculty of Science",
+      "bn": "থিওরেটিক্যাল অ্যান্ড কম্পিউটেশনাল কেমিস্ট্রি",
+      "en": "Theoretical and Computational Chemistry",
+      "short": [
+        "TCC"
+      ],
+      "aliases": []
+    },
+    {
+      "faculty": "Faculty of Law",
+      "bn": "ল",
+      "en": "Law",
+      "short": [
+        "Law"
+      ],
+      "aliases": [
+        "LAW",
+        "আইন"
+      ]
+    },
+    {
+      "faculty": "Faculty of Business Studies",
+      "bn": "অ্যাকাউন্টিং অ্যান্ড ইনফরমেশন সিস্টেমস",
+      "en": "Accounting and Information Systems",
+      "short": [
+        "AIS"
+      ],
+      "aliases": [
+        "ACC",
+        "Accounting",
+        "Accounting & Information Sys.",
+        "Accounting & Information System",
+        "একাউন্টিং"
+      ]
+    },
+    {
+      "faculty": "Faculty of Business Studies",
+      "bn": "ম্যানেজমেন্ট",
+      "en": "Management",
+      "short": [
+        "MGT"
+      ],
+      "aliases": [
+        "Management Studies",
+        "ব্যবস্থাপনা"
+      ]
+    },
+    {
+      "faculty": "Faculty of Business Studies",
+      "bn": "মার্কেটিং",
+      "en": "Marketing",
+      "short": [
+        "MKT"
+      ],
+      "aliases": []
+    },
+    {
+      "faculty": "Faculty of Business Studies",
+      "bn": "ফিন্যান্স",
+      "en": "Finance",
+      "short": [
+        "FIN"
+      ],
+      "aliases": []
+    },
+    {
+      "faculty": "Faculty of Business Studies",
+      "bn": "ব্যাংকিং অ্যান্ড ইন্স্যুরেন্স",
+      "en": "Banking and Insurance",
+      "short": [
+        "B&I"
+      ],
+      "aliases": [
+        "BI",
+        "BNI",
+        "Banking",
+        "Banking & Insurance",
+        "Banking and Insurance"
+      ]
+    },
+    {
+      "faculty": "Faculty of Business Studies",
+      "bn": "ম্যানেজমেন্ট ইনফরমেশন সিস্টেমস",
+      "en": "Management Information Systems",
+      "short": [
+        "MIS"
+      ],
+      "aliases": []
+    },
+    {
+      "faculty": "Faculty of Business Studies",
+      "bn": "ইন্টারন্যাশনাল বিজনেস",
+      "en": "International Business",
+      "short": [
+        "IB"
+      ],
+      "aliases": [
+        "International business"
+      ]
+    },
+    {
+      "faculty": "Faculty of Business Studies",
+      "bn": "ট্যুরিজম অ্যান্ড হসপিটালিটি ম্যানেজমেন্ট",
+      "en": "Tourism and Hospitality Management",
+      "short": [
+        "THM"
+      ],
+      "aliases": [
+        "Tourism & Hospitality Mgmnt."
+      ]
+    },
+    {
+      "faculty": "Faculty of Business Studies",
+      "bn": "অর্গানাইজেশন স্ট্র্যাটেজি অ্যান্ড লিডারশিপ",
+      "en": "Organization Strategy and Leadership",
+      "short": [
+        "OSL"
+      ],
+      "aliases": [
+        "Organization Strategy & Leadership",
+        "অর্গানাইজেশন স্ট্র্যাটেজি এন্ড লি"
+      ]
+    },
+    {
+      "faculty": "Faculty of Biological Sciences",
+      "bn": "সয়েল, ওয়াটার অ্যান্ড এনভায়রনমেন্ট",
+      "en": "Soil, Water and Environment",
+      "short": [
+        "SWE"
+      ],
+      "aliases": [
+        "Soil, Water & Environment",
+        "Soil,Water and Environme",
+        "Soil, Water and Environm",
+        "মৃত্তিকা, পানি ও পরিবেশ"
+      ]
+    },
+    {
+      "faculty": "Faculty of Biological Sciences",
+      "bn": "বোটানি",
+      "en": "Botany",
+      "short": [
+        "BOT"
+      ],
+      "aliases": [
+        "উদ্ভিদবিজ্ঞান"
+      ]
+    },
+    {
+      "faculty": "Faculty of Biological Sciences",
+      "bn": "জুওলজি",
+      "en": "Zoology",
+      "short": [
+        "ZOO"
+      ],
+      "aliases": [
+        "প্রাণিবিজ্ঞান"
+      ]
+    },
+    {
+      "faculty": "Faculty of Biological Sciences",
+      "bn": "বায়োকেমিস্ট্রি অ্যান্ড মলিকুলার বায়োলজি",
+      "en": "Biochemistry and Molecular Biology",
+      "short": [
+        "BMB"
+      ],
+      "aliases": [
+        "Biochemistry",
+        "Biochemistry and Molecu",
+        "প্রাণরসায়ন ও অণুপ্রাণ বিজ্ঞান"
+      ]
+    },
+    {
+      "faculty": "Faculty of Biological Sciences",
+      "bn": "সাইকোলজি",
+      "en": "Psychology",
+      "short": [
+        "PSY"
+      ],
+      "aliases": [
+        "মনোবিজ্ঞান"
+      ]
+    },
+    {
+      "faculty": "Faculty of Biological Sciences",
+      "bn": "মাইক্রোবায়োলজি",
+      "en": "Microbiology",
+      "short": [
+        "MIC"
+      ],
+      "aliases": [
+        "অণুজীববিজ্ঞান"
+      ]
+    },
+    {
+      "faculty": "Faculty of Biological Sciences",
+      "bn": "ফিশারিজ",
+      "en": "Fisheries",
+      "short": [
+        "FISH"
+      ],
+      "aliases": [
+        "Aquaculture and Fisheries",
+        "মৎস্যবিজ্ঞান"
+      ]
+    },
+    {
+      "faculty": "Faculty of Biological Sciences",
+      "bn": "ক্লিনিক্যাল সাইকোলজি",
+      "en": "Clinical Psychology",
+      "short": [
+        "CP"
+      ],
+      "aliases": []
+    },
+    {
+      "faculty": "Faculty of Biological Sciences",
+      "bn": "জেনেটিক ইঞ্জিনিয়ারিং অ্যান্ড বায়োটেকনোলজি",
+      "en": "Genetic Engineering and Biotechnology",
+      "short": [
+        "GEB"
+      ],
+      "aliases": [
+        "Genetic Engineering and"
+      ]
+    },
+    {
+      "faculty": "Faculty of Biological Sciences",
+      "bn": "এডুকেশনাল অ্যান্ড কাউন্সেলিং সাইকোলজি",
+      "en": "Educational and Counselling Psychology",
+      "short": [
+        "ECP"
+      ],
+      "aliases": []
+    },
+    {
+      "faculty": "Faculty of Biological Sciences",
+      "bn": "পাবলিক হেলথ",
+      "en": "Public Health",
+      "short": [
+        "PH"
+      ],
+      "aliases": []
+    },
+    {
+      "faculty": "Faculty of Pharmacy",
+      "bn": "ফার্মেসি",
+      "en": "Pharmacy",
+      "short": [
+        "PHARM"
+      ],
+      "aliases": [
+        "ফার্মেসী"
+      ]
+    },
+    {
+      "faculty": "Faculty of Pharmacy",
+      "bn": "ফার্মাসিউটিক্যাল কেমিস্ট্রি",
+      "en": "Pharmaceutical Chemistry",
+      "short": [
+        "PC"
+      ],
+      "aliases": []
+    },
+    {
+      "faculty": "Faculty of Pharmacy",
+      "bn": "ক্লিনিক্যাল ফার্মেসি অ্যান্ড ফার্মাকোলজি",
+      "en": "Clinical Pharmacy and Pharmacology",
+      "short": [
+        "CPP"
+      ],
+      "aliases": []
+    },
+    {
+      "faculty": "Faculty of Pharmacy",
+      "bn": "ফার্মাসিউটিক্যাল টেকনোলজি",
+      "en": "Pharmaceutical Technology",
+      "short": [
+        "PT"
+      ],
+      "aliases": []
+    },
+    {
+      "faculty": "Faculty of Earth and Environmental Sciences",
+      "bn": "জিওগ্রাফি অ্যান্ড এনভায়রনমেন্ট",
+      "en": "Geography and Environment",
+      "short": [
+        "G&E"
+      ],
+      "aliases": [
+        "GE",
+        "GEO",
+        "Geography",
+        "Geography & Environment",
+        "Geography and Environm",
+        "ভূগোল ও পরিবেশ"
+      ]
+    },
+    {
+      "faculty": "Faculty of Earth and Environmental Sciences",
+      "bn": "জিওলজি",
+      "en": "Geology",
+      "short": [
+        "GEOL"
+      ],
+      "aliases": [
+        "ভূতত্ত্ব"
+      ]
+    },
+    {
+      "faculty": "Faculty of Earth and Environmental Sciences",
+      "bn": "ওশানোগ্রাফি",
+      "en": "Oceanography",
+      "short": [
+        "OCN"
+      ],
+      "aliases": [
+        "OCEAN",
+        "সমুদ্রবিজ্ঞান"
+      ]
+    },
+    {
+      "faculty": "Faculty of Earth and Environmental Sciences",
+      "bn": "ডিজাস্টার সায়েন্স অ্যান্ড ক্লাইমেট রেজিলিয়েন্স",
+      "en": "Disaster Science and Climate Resilience",
+      "short": [
+        "DSCR"
+      ],
+      "aliases": [
+        "DSM",
+        "ডিজাস্টার সাইন্স এন্ড ক্লাইমেট",
+        "Disaster Science and Management"
+      ]
+    },
+    {
+      "faculty": "Faculty of Earth and Environmental Sciences",
+      "bn": "মেটিওরোলজি",
+      "en": "Meteorology",
+      "short": [
+        "MET"
+      ],
+      "aliases": [
+        "আবহাওয়াবিজ্ঞান"
+      ]
+    },
+    {
+      "faculty": "Faculty of Engineering and Technology",
+      "bn": "ইলেকট্রিক্যাল অ্যান্ড ইলেকট্রনিক ইঞ্জিনিয়ারিং",
+      "en": "Electrical and Electronic Engineering",
+      "short": [
+        "EEE"
+      ],
+      "aliases": [
+        "তড়িৎ ও ইলেকট্রনিক কৌশল"
+      ]
+    },
+    {
+      "faculty": "Faculty of Engineering and Technology",
+      "bn": "অ্যাপ্লায়েড কেমিস্ট্রি অ্যান্ড কেমিক্যাল ইঞ্জিনিয়ারিং",
+      "en": "Applied Chemistry and Chemical Engineering",
+      "short": [
+        "ACCE"
+      ],
+      "aliases": [
+        "Applied Chemistry",
+        "Applied Chemistry & Chemical Eng.",
+        "ফলিত রসায়ন ও কেমিকৌশল"
+      ]
+    },
+    {
+      "faculty": "Faculty of Engineering and Technology",
+      "bn": "কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং",
+      "en": "Computer Science and Engineering",
+      "short": [
+        "CSE"
+      ],
+      "aliases": [
+        "কম্পিউটার বিজ্ঞান ও প্রকৌশল"
+      ]
+    },
+    {
+      "faculty": "Faculty of Engineering and Technology",
+      "bn": "নিউক্লিয়ার ইঞ্জিনিয়ারিং",
+      "en": "Nuclear Engineering",
+      "short": [
+        "NE"
+      ],
+      "aliases": []
+    },
+    {
+      "faculty": "Faculty of Engineering and Technology",
+      "bn": "রোবটিক্স অ্যান্ড মেকাট্রনিক্স ইঞ্জিনিয়ারিং",
+      "en": "Robotics and Mechatronics Engineering",
+      "short": [
+        "RME"
+      ],
+      "aliases": []
+    },
+    {
+      "faculty": "Faculty of Fine Art",
+      "bn": "ড্রয়িং অ্যান্ড পেইন্টিং",
+      "en": "Drawing and Painting",
+      "short": [
+        "DP"
+      ],
+      "aliases": [
+        "অঙ্কন ও চিত্রায়ণ"
+      ]
+    },
+    {
+      "faculty": "Faculty of Fine Art",
+      "bn": "গ্রাফিক ডিজাইন",
+      "en": "Graphic Design",
+      "short": [
+        "GD"
+      ],
+      "aliases": []
+    },
+    {
+      "faculty": "Faculty of Fine Art",
+      "bn": "প্রিন্টমেকিং",
+      "en": "Printmaking",
+      "short": [
+        "PM"
+      ],
+      "aliases": [
+        "ছাপচিত্র"
+      ]
+    },
+    {
+      "faculty": "Faculty of Fine Art",
+      "bn": "ওরিয়েন্টাল আর্ট",
+      "en": "Oriental Art",
+      "short": [
+        "OA"
+      ],
+      "aliases": [
+        "প্রাচ্যকলা"
+      ]
+    },
+    {
+      "faculty": "Faculty of Fine Art",
+      "bn": "সিরামিক",
+      "en": "Ceramic",
+      "short": [
+        "CER"
+      ],
+      "aliases": [
+        "মৃৎশিল্প"
+      ]
+    },
+    {
+      "faculty": "Faculty of Fine Art",
+      "bn": "স্কাল্পচার",
+      "en": "Sculpture",
+      "short": [
+        "SCUL"
+      ],
+      "aliases": [
+        "ভাস্কর্য"
+      ]
+    },
+    {
+      "faculty": "Faculty of Fine Art",
+      "bn": "ক্রাফট",
+      "en": "Craft",
+      "short": [
+        "CRAFT"
+      ],
+      "aliases": [
+        "কারুশিল্প"
+      ]
+    },
+    {
+      "faculty": "Faculty of Fine Art",
+      "bn": "আর্ট হিস্ট্রি",
+      "en": "Art History",
+      "short": [
+        "AH"
+      ],
+      "aliases": [
+        "শিল্পকলার ইতিহাস"
+      ]
+    }
+  ],
+  "institutes": [
+    {
+      "bn": "ইনস্টিটিউট অব এডুকেশন অ্যান্ড রিসার্চ",
+      "en": "Institute of Education and Research",
+      "short": [
+        "IER"
+      ],
+      "aliases": [
+        "Institute of Education and",
+        "শিক্ষা ও গবেষণা ইনস্টিটিউট"
+      ]
+    },
+    {
+      "bn": "অ্যাপ্লায়েড স্ট্যাটিস্টিক্স অ্যান্ড ডেটা সায়েন্স",
+      "en": "Institute of Applied Statistics and Data Science",
+      "short": [
+        "IASDS"
+      ],
+      "aliases": [
+        "ISRT",
+        "Applied Statistics",
+        "Applied Statistics and Da",
+        "Applied Statistics and Data Science",
+        "পরিসংখ্যান গবেষণা ও শিক্ষণ ইনস্টিটিউট"
+      ]
+    },
+    {
+      "bn": "ইনস্টিটিউট অব বিজনেস অ্যাডমিনিস্ট্রেশন",
+      "en": "Institute of Business Administration",
+      "short": [
+        "IBA"
+      ],
+      "aliases": [
+        "ব্যবসায় প্রশাসন ইনস্টিটিউট"
+      ]
+    },
+    {
+      "bn": "ইনস্টিটিউট অব নিউট্রিশন অ্যান্ড ফুড সায়েন্স",
+      "en": "Institute of Nutrition and Food Science",
+      "short": [
+        "INFS"
+      ],
+      "aliases": [
+        "পুষ্টি ও খাদ্য বিজ্ঞান ইনস্টিটিউট"
+      ]
+    },
+    {
+      "bn": "ইনস্টিটিউট অব সোশ্যাল ওয়েলফেয়ার অ্যান্ড রিসার্চ",
+      "en": "Institute of Social Welfare and Research",
+      "short": [
+        "ISWR"
+      ],
+      "aliases": [
+        "ISW",
+        "Social Welfare",
+        "সমাজকল্যাণ ও গবেষণা ইনস্টিটিউট"
+      ]
+    },
+    {
+      "bn": "ইনস্টিটিউট অব মডার্ন ল্যাঙ্গুয়েজেস",
+      "en": "Institute of Modern Languages",
+      "short": [
+        "IML"
+      ],
+      "aliases": [
+        "আধুনিক ভাষা ইনস্টিটিউট"
+      ]
+    },
+    {
+      "bn": "চাইনিজ ল্যাঙ্গুয়েজ অ্যান্ড কালচার",
+      "en": "Chinese Language and Culture",
+      "short": [
+        "CLC"
+      ],
+      "aliases": []
+    },
+    {
+      "bn": "ইনস্টিটিউট অব হেলথ ইকোনমিক্স",
+      "en": "Institute of Health Economics",
+      "short": [
+        "IHE"
+      ],
+      "aliases": [
+        "স্বাস্থ্য অর্থনীতি",
+        "স্বাস্থ্য অর্থনীতি ইনস্টিটিউট"
+      ]
+    },
+    {
+      "bn": "ইনস্টিটিউট অব ইনফরমেশন টেকনোলজি",
+      "en": "Institute of Information Technology",
+      "short": [
+        "IIT"
+      ],
+      "aliases": [
+        "Software Engineering",
+        "তথ্যপ্রযুক্তি ইনস্টিটিউট"
+      ]
+    },
+    {
+      "bn": "ইনস্টিটিউট অব এনার্জি",
+      "en": "Institute of Energy",
+      "short": [
+        "IE"
+      ],
+      "aliases": [
+        "শক্তি ইনস্টিটিউট"
+      ]
+    },
+    {
+      "bn": "ইনস্টিটিউট অব ডিজাস্টার ম্যানেজমেন্ট অ্যান্ড ভালনারেবিলিটি স্টাডিজ",
+      "en": "Institute of Disaster Management and Vulnerability Studies",
+      "short": [
+        "IDMVS"
+      ],
+      "aliases": [
+        "ডিজাস্টার ম্যানেজমেন্ট",
+        "Disaster Management",
+        "দুর্যোগ ব্যবস্থাপনা ও ঝুঁকি অধ্যয়ন ইনস্টিটিউট"
+      ]
+    },
+    {
+      "bn": "ইনস্টিটিউট অব লেদার ইঞ্জিনিয়ারিং অ্যান্ড টেকনোলজি",
+      "en": "Institute of Leather Engineering and Technology",
+      "short": [
+        "ILET"
+      ],
+      "aliases": [
+        "লেদার ইঞ্জিনিয়ারিং অ্যান্ড টেকনোলজি ইনস্টিটিউট"
+      ]
+    },
+    {
+      "bn": "লেদার ইঞ্জিনিয়ারিং",
+      "en": "Leather Engineering",
+      "short": [
+        "ILET-LE"
+      ],
+      "aliases": [
+        "Leather Products Engineering"
+      ]
+    },
+    {
+      "bn": "ফুটওয়্যার ইঞ্জিনিয়ারিং",
+      "en": "Footwear Engineering",
+      "short": [
+        "ILET-FE"
+      ],
+      "aliases": []
+    },
+    {
+      "bn": "কনফুসিয়াস ইনস্টিটিউট",
+      "en": "Confucius Institute",
+      "short": [
+        "CI"
+      ],
+      "aliases": []
+    },
+    {
+      "bn": "বঙ্গবন্ধু শেখ মুজিব রিসার্চ ইনস্টিটিউট ফর পিস অ্যান্ড লিবার্টি",
+      "en": "Bangabandhu Sheikh Mujib Research Institute for Peace and Liberty",
+      "short": [
+        "BSMRIPL"
+      ],
+      "aliases": []
+    }
+  ]
+}
